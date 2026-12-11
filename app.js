@@ -268,7 +268,12 @@ const translations = {
     welcomeFeat4Desc: "Hangi dersin neleri kilitlediğini görselleştir; planını link, PNG veya JSON yedeği olarak paylaş.",
     welcomeWarningHtml: "<strong>Önemli Not:</strong> Müfredat ve önkoşul verileri bölüm sayfalarından derlenmiştir; dönemlik güncellemeler nedeniyle nadir de olsa farklılıklar bulunabilir. Eksik veya hatalı bir ders/önkoşul fark ederseniz <strong>Hata / Öneri Bildir</strong> butonundan bize iletebilirsiniz.",
     welcomeFeedbackBtn: "🐞 Hata / Öneri Bildir",
-    welcomeStartBtn: "🚀 Planlamaya Başla",
+    welcomeStartBtn: "Devam Et →",
+    deptOnboardingTitle: "🎓 Bölümünü Seç",
+    deptOnboardingSubtitle: "Planlamaya başlamadan önce ana dal bölümünü seç. İstediğin zaman üst menüden değiştirebilirsin.",
+    deptOnboardingLabel: "Ana Dal Bölümü",
+    deptOnboardingBackBtn: "← Geri",
+    deptOnboardingStartBtn: "🚀 Planlamaya Başla",
     shareLinkCopied: "✅ Paylaşım linki panoya kopyalandı!",
     shareExporting: "Görsel hazırlanıyor...",
     shareExportSuccess: "✓ Görsel başarıyla indirildi!",
@@ -631,7 +636,12 @@ const translations = {
     welcomeFeat4Desc: "Visualize which courses unlock others; share your plan via link, PNG export, or JSON backup.",
     welcomeWarningHtml: "<strong>Important Note:</strong> Curriculum and prerequisite data are compiled from department pages; minor differences may rarely occur due to semesterly updates. If you spot a missing or incorrect course/prerequisite, let us know via the <strong>Report Bug / Suggestion</strong> button.",
     welcomeFeedbackBtn: "🐞 Report Bug / Suggestion",
-    welcomeStartBtn: "🚀 Start Planning",
+    welcomeStartBtn: "Continue →",
+    deptOnboardingTitle: "🎓 Select Your Department",
+    deptOnboardingSubtitle: "Choose your major department before starting. You can change it anytime from the top bar.",
+    deptOnboardingLabel: "Major Department",
+    deptOnboardingBackBtn: "← Back",
+    deptOnboardingStartBtn: "🚀 Start Planning",
     shareLinkCopied: "✅ Share link copied to clipboard!",
     shareExporting: "Generating image...",
     shareExportSuccess: "✓ Image downloaded successfully!",
@@ -984,6 +994,11 @@ function applyStaticTranslations() {
   if (welcomeWarningEl) welcomeWarningEl.innerHTML = t('welcomeWarningHtml');
   setText('welcomeFeedbackBtn', t('welcomeFeedbackBtn'));
   setText('welcomeStartBtn', t('welcomeStartBtn'));
+  setText('deptOnboardingTitle', t('deptOnboardingTitle'));
+  setText('deptOnboardingSubtitle', t('deptOnboardingSubtitle'));
+  setText('deptOnboardingLabel', t('deptOnboardingLabel'));
+  setText('deptOnboardingBackBtn', t('deptOnboardingBackBtn'));
+  setText('deptOnboardingStartBtn', t('deptOnboardingStartBtn'));
 
   setText('addCustomCourseBtn', currentLang === 'en' ? '➕ Add Extra Course' : '➕ Ekstra Ders Ekle');
   setAttr('addCustomCourseBtn', 'title', currentLang === 'en' ? 'Add a new extra/custom course card to the pool' : 'Havuza yeni ekstra/özel ders kartı ekle');
@@ -1855,6 +1870,55 @@ function openFeedbackFromWelcome() {
   }
 }
 
+function continueFromWelcomeModal() {
+  closeWelcomeModal(false);
+  openDeptOnboardingModal();
+}
+
+function openDeptOnboardingModal() {
+  const select = document.getElementById('onboardingDeptSelect');
+  if (select && typeof populateDeptSelectElement === 'function') {
+    populateDeptSelectElement(select);
+  }
+  const modal = document.getElementById('deptOnboardingModal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  modal.classList.add('open');
+}
+
+function closeDeptOnboardingModal(markWelcomed = true) {
+  if (markWelcomed) {
+    try {
+      localStorage.setItem(WELCOME_STORAGE_KEY, 'true');
+    } catch (_) {}
+  }
+  const modal = document.getElementById('deptOnboardingModal');
+  if (modal) {
+    modal.classList.remove('open', 'active', 'show');
+    modal.style.display = 'none';
+  }
+}
+
+function handleDeptOnboardingBackdropClick(event) {
+  if (event.target && event.target.id === 'deptOnboardingModal') {
+    closeDeptOnboardingModal(true);
+  }
+}
+
+function backToWelcomeFromDeptOnboarding() {
+  closeDeptOnboardingModal(false);
+  openWelcomeModal();
+}
+
+function confirmOnboardingDept() {
+  const select = document.getElementById('onboardingDeptSelect');
+  const chosenDept = select ? select.value : '';
+  closeDeptOnboardingModal(true);
+  if (chosenDept && chosenDept !== currentDept) {
+    changeDepartment(chosenDept);
+  }
+}
+
 function checkAndShowWelcomeModal() {
   const hasHashPlan = Boolean(window.location.hash && window.location.hash.includes('#plan='));
   if (isSandboxMode || hasHashPlan) return;
@@ -2035,8 +2099,8 @@ function getLocalizedMinorName(minorKey) {
   return minorsData[minorKey]?.name || minorKey;
 }
 
-function populateDepartmentSelect() {
-  const select = document.getElementById('deptSelect');
+function populateDeptSelectElement(select) {
+  if (!select) return;
   select.innerHTML = '';
 
   const faculties = {};
@@ -2063,9 +2127,21 @@ function populateDepartmentSelect() {
 
     select.appendChild(group);
   });
+}
 
-  select.disabled = isSandboxMode;
-  select.title = isSandboxMode ? t('sandboxDeptDisabledTooltip') : '';
+function populateDepartmentSelect() {
+  const select = document.getElementById('deptSelect');
+  populateDeptSelectElement(select);
+
+  if (select) {
+    select.disabled = isSandboxMode;
+    select.title = isSandboxMode ? t('sandboxDeptDisabledTooltip') : '';
+  }
+
+  const onboardingSelect = document.getElementById('onboardingDeptSelect');
+  if (onboardingSelect) {
+    populateDeptSelectElement(onboardingSelect);
+  }
 }
 
 function populateMinorModalOptions() {

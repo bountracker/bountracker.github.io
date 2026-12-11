@@ -3655,6 +3655,24 @@ textarea.form-control {
   font-weight: 700;
 }
 
+.dept-onboarding-dialog {
+  max-width: 440px;
+  width: calc(100% - 24px);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.dept-onboarding-body {
+  padding: 18px 22px;
+}
+
+.dept-onboarding-select {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
 @media (max-width: 600px) {
   .welcome-features-grid {
     grid-template-columns: 1fr;

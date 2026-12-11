@@ -4,29 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boğaziçi Tracker | BÜ Ders, GPA &amp; ÇAP Planlayıcı</title>
+  <title>Boun Tracker | Boğaziçi Üniversitesi Ders, GPA &amp; ÇAP Planlayıcı</title>
   <meta name="description" content="Boğaziçi Üniversitesi öğrencileri için 4 yıllık ders planlayıcı, GPA hesaplama, transkript PDF aktarma, önkoşul ağacı ve ÇAP/Yandal takibi.">
-  <meta name="keywords" content="Boğaziçi Üniversitesi, BOUN, BÜ ders planlayıcı, GPA hesaplama, GNO hesaplama, DNO, ÇAP, Yandal, önkoşul ağacı, transkript PDF, Boğaziçi Tracker, BÜ müfredat, boun tracker">
+  <meta name="keywords" content="Boun Tracker, Boğaziçi Tracker, Boğaziçi Üniversitesi, BOUN, BÜ ders planlayıcı, GPA hesaplama, GNO hesaplama, DNO, ÇAP, Yandal, önkoşul ağacı, transkript PDF, BÜ müfredat, bountracker">
   <meta name="author" content="Enes Furkan Gözüdik">
-  <meta name="application-name" content="Boğaziçi Tracker">
+  <meta name="application-name" content="Boun Tracker">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://bountracker.github.io/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Boğaziçi Tracker">
+  <meta property="og:site_name" content="Boun Tracker">
   <meta property="og:url" content="https://bountracker.github.io/">
-  <meta property="og:title" content="Boğaziçi Tracker | BÜ Ders, GPA &amp; ÇAP Planlayıcı">
+  <meta property="og:title" content="Boun Tracker | Boğaziçi Üniversitesi Ders, GPA &amp; ÇAP Planlayıcı">
   <meta property="og:description" content="Boğaziçi Üniversitesi öğrencileri için 4 yıllık ders planlayıcı, GPA hesaplama, transkript PDF aktarma, önkoşul ağacı ve ÇAP/Yandal takibi.">
   <meta property="og:image" content="https://bountracker.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Boğaziçi Tracker — BÜ Ders Planlayıcı, GPA/SPA ve ÇAP/Yandal Takip Platformu">
+  <meta property="og:image:alt" content="Boun Tracker — Boğaziçi Üniversitesi Ders Planlayıcı, GPA/SPA ve ÇAP/Yandal Takip Platformu">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boğaziçi Tracker | BÜ Ders Planlayıcı &amp; GPA Takip">
+  <meta name="twitter:title" content="Boun Tracker | Boğaziçi Üniversitesi Ders Planlayıcı &amp; GPA Takip">
   <meta name="twitter:description" content="Boğaziçi Üniversitesi öğrencileri için akıllı ders planlama, transkript PDF içe aktarma, önkoşul ağacı ve ÇAP/Yandal takip platformu.">
   <meta name="twitter:image" content="https://bountracker.github.io/assets/og-image.png">
 
@@ -35,15 +35,15 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Boğaziçi Tracker",
-      "alternateName": ["Boun Tracker", "bountracker"],
+      "name": "Boun Tracker",
+      "alternateName": ["Boğaziçi Tracker", "BOUN Tracker", "bountracker"],
       "url": "https://bountracker.github.io/"
     },
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Boğaziçi Tracker",
-      "alternateName": ["BOUN Tracker", "BÜ Ders Planlayıcı"],
+      "name": "Boun Tracker",
+      "alternateName": ["Boğaziçi Tracker", "BOUN Tracker", "BÜ Ders Planlayıcı"],
       "url": "https://bountracker.github.io/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=15">
 </head>
 <body>
 
@@ -992,10 +992,32 @@
       </div>
       <div class="modal-footer welcome-footer">
         <button type="button" id="welcomeFeedbackBtn" class="btn-cancel-issue" onclick="openFeedbackFromWelcome()">🐞 Hata / Öneri Bildir</button>
-        <button type="button" id="welcomeStartBtn" class="btn-submit-issue welcome-start-btn" onclick="closeWelcomeModal(true)">🚀 Planlamaya Başla</button>
+        <button type="button" id="welcomeStartBtn" class="btn-submit-issue welcome-start-btn" onclick="continueFromWelcomeModal()">Devam Et →</button>
       </div>
       <div id="welcomeLegalNote" class="welcome-legal-note">
         Boğaziçi Tracker öğrenciler tarafından geliştirilmiş bağımsız bir araçtır; Boğaziçi Üniversitesi ile resmi bir bağı bulunmamaktadır. Müfredat, kredi ve önkoşul verileri bilgilendirme amaçlıdır; kesin bilgi için resmi kayıt sistemini (ÖBİKAS / Registration) kontrol ediniz.
+      </div>
+    </div>
+  </div>
+
+  <div id="deptOnboardingModal" class="modal-backdrop" onclick="handleDeptOnboardingBackdropClick(event)">
+    <div class="modal-dialog dept-onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="deptOnboardingTitle">
+      <div class="modal-header welcome-modal-header">
+        <div class="welcome-header-text">
+          <h3 id="deptOnboardingTitle">🎓 Bölümünü Seç</h3>
+          <p id="deptOnboardingSubtitle" class="welcome-subtitle">Planlamaya başlamadan önce ana dal bölümünü seç. İstediğin zaman üst menüden değiştirebilirsin.</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeDeptOnboardingModal(true)" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body dept-onboarding-body">
+        <div class="form-group">
+          <label id="deptOnboardingLabel" for="onboardingDeptSelect">Ana Dal Bölümü</label>
+          <select id="onboardingDeptSelect" class="form-control dept-onboarding-select"></select>
+        </div>
+      </div>
+      <div class="modal-footer welcome-footer">
+        <button type="button" id="deptOnboardingBackBtn" class="btn-cancel-issue" onclick="backToWelcomeFromDeptOnboarding()">← Geri</button>
+        <button type="button" id="deptOnboardingStartBtn" class="btn-submit-issue welcome-start-btn" onclick="confirmOnboardingDept()">🚀 Planlamaya Başla</button>
       </div>
     </div>
   </div>
@@ -1081,6 +1103,6 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="./app.js?v=14"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>
