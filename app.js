@@ -2531,6 +2531,24 @@ function attachGlobalTooltip(el, htmlContent) {
   });
 }
 
+function buildProgramCodeCounts(courses) {
+  const counts = {};
+  (courses || []).forEach(c => {
+    if (!c || !c.code) return;
+    const norm = c.code.replace(/\s+/g, '').toUpperCase();
+    if (norm) counts[norm] = (counts[norm] || 0) + 1;
+  });
+  return counts;
+}
+
+function canMatchCourseByCode(course, programCodeCounts, minorCodeCounts) {
+  if (!course || course.isElective || course.isCustom) return false;
+  const norm = course.code ? course.code.replace(/\s+/g, '').toUpperCase() : '';
+  if (!norm) return false;
+  const counts = course.isMinor ? minorCodeCounts : programCodeCounts;
+  return !counts || (counts[norm] || 0) <= 1;
+}
+
 function calculateAverages() {
   const state = getDeptState(currentDept);
   const erasmusSet = new Set(state.erasmusSemesters || []);
@@ -2539,6 +2557,8 @@ function calculateAverages() {
   const baseProgramCourses = activeDmCourses.length > 0 ? activeDmCourses : majorCourses;
   const activeMinorCourses = getActiveMinorCourseList();
   const allRequiredCourses = [...baseProgramCourses, ...activeMinorCourses];
+  const programCodeCounts = buildProgramCodeCounts(baseProgramCourses);
+  const minorCodeCounts = buildProgramCodeCounts(activeMinorCourses);
 
   const semesterStats = {};
   const allSems = [];
@@ -2651,7 +2671,7 @@ function calculateAverages() {
           crd: Number(course.crd) || 0,
           passed: effectivelyPassed,
           splitSlotCourseId: inst.splitSlotCourseId || null,
-          code: course.code || ''
+          code: (!course.isElective || inst.catalogCourse) ? (course.code || '') : ''
         };
       }
     }
@@ -2713,7 +2733,7 @@ function calculateAverages() {
 
   const passedRequiredCount = allRequiredCourses.filter(c => {
     if (passedCourseIds.has(c.id)) return true;
-    if (c.code) {
+    if (canMatchCourseByCode(c, programCodeCounts, minorCodeCounts) && c.code) {
       const norm = c.code.replace(/\s+/g, '').toUpperCase();
       if (passedCourseCodes.has(norm)) return true;
     }
@@ -2725,7 +2745,7 @@ function calculateAverages() {
     remainingEl.innerHTML = `${remaining} <span style="font-size: 0.72rem; font-weight: 600; opacity: 0.85;">/ ${allRequiredCourses.length}</span>`;
     remainingEl.title = t('remainingTooltip')(remaining, allRequiredCourses.length);
   }
-  renderDegreeAuditSummary(allRequiredCourses, passedCourseIds, passedCourseCodes);
+  renderDegreeAuditSummary(allRequiredCourses, passedCourseIds, passedCourseCodes, programCodeCounts, minorCodeCounts);
 }
 
 let isDashAuditOpen = false;
@@ -2750,7 +2770,7 @@ function classifyAuditCategory(course) {
   return 'tech';
 }
 
-function renderDegreeAuditSummary(allRequiredCourses, passedCourseIds, passedCourseCodes) {
+function renderDegreeAuditSummary(allRequiredCourses, passedCourseIds, passedCourseCodes, programCodeCounts, minorCodeCounts) {
   const panel = document.getElementById('dashAuditPanel');
   if (!panel) return;
 
@@ -2769,7 +2789,7 @@ function renderDegreeAuditSummary(allRequiredCourses, passedCourseIds, passedCou
     if (!b) return;
     b.total += 1;
     const norm = c.code ? c.code.replace(/\s+/g, '').toUpperCase() : '';
-    const isDone = passedCourseIds.has(c.id) || (norm && passedCourseCodes.has(norm));
+    const isDone = passedCourseIds.has(c.id) || (canMatchCourseByCode(c, programCodeCounts, minorCodeCounts) && norm && passedCourseCodes.has(norm));
     if (isDone) b.passed += 1;
   });
 
@@ -2867,6 +2887,8 @@ function updateSidebarPool() {
   const baseProgramCourses = activeDmCourses.length > 0 ? activeDmCourses : majorCourses;
   const activeMinorCourses = getActiveMinorCourseList();
   const allRequiredCourses = [...baseProgramCourses, ...activeMinorCourses];
+  const programCodeCounts = buildProgramCodeCounts(baseProgramCourses);
+  const minorCodeCounts = buildProgramCodeCounts(activeMinorCourses);
 
   const poolTitleEl = document.getElementById('sidebarPoolTitle');
   if (poolTitleEl) {
@@ -3108,18 +3130,28 @@ function updateSidebarPool() {
       }
 
       const normCourseCode = course.code ? course.code.replace(/\s+/g, '').toUpperCase() : '';
+      const allowCodeMatch = canMatchCourseByCode(course, programCodeCounts, minorCodeCounts);
       const courseInstances = state.instances.filter(inst => {
         if (inst.courseId === course.id) return true;
+        if (!allowCodeMatch) return false;
         if (inst.isCustom || (inst.courseId && String(inst.courseId).startsWith('custom'))) return false;
         const instCourse = getCourseForInstance(inst);
-        if (instCourse && instCourse.isCustom) return false;
-        if (instCourse && instCourse.code && normCourseCode) {
+        if (!instCourse || instCourse.isCustom) return false;
+        if (instCourse.isElective && !inst.catalogCourse) return false;
+        if (instCourse.code && normCourseCode) {
           return instCourse.code.replace(/\s+/g, '').toUpperCase() === normCourseCode;
         }
         return false;
       });
 
-      const hasPassed = courseInstances.some(inst => inst.passed === true && inst.grade !== 'F');
+      const sortedCourseInstances = [...courseInstances].sort((a, b) => compareSemesters(a.semId, b.semId));
+      let latestGradedInst = null;
+      sortedCourseInstances.forEach(inst => {
+        if (isInstancePassed(inst) || inst.grade === 'F') {
+          latestGradedInst = inst;
+        }
+      });
+      const hasPassed = latestGradedInst ? isInstancePassed(latestGradedInst) : false;
       if (!matchesPoolSearch(course, courseInstances)) return;
       if (poolOnlyAvailable && !isCourseAvailableNow(course, courseInstances, hasPassed, passedCodesSetForFilter)) return;
       visiblePoolCount++;
@@ -3129,18 +3161,13 @@ function updateSidebarPool() {
       const isDm = !!course.isDoubleMajor;
 
       const poolCard = document.createElement('div');
-      const isLocked = hasPassed;
-      poolCard.className = `course-card ${isMinor ? 'minor-card' : ''} ${isDm ? 'dm-card' : ''} ${hasPassed ? 'status-passed pool-locked' : (hasFailedOnly ? 'status-failed' : '')}`;
-      poolCard.draggable = !isLocked && !isMobile;
+      poolCard.className = `course-card ${isMinor ? 'minor-card' : ''} ${isDm ? 'dm-card' : ''} ${hasPassed ? 'status-passed' : (hasFailedOnly ? 'status-failed' : '')}`;
+      poolCard.draggable = !isMobile;
       poolCard.dataset.courseId = course.id;
 
       let statusBadge = `<span class="status-badge pending">${escapeHTML(t('notTaken'))}</span>`;
       if (hasPassed) {
-        const sortedPassed = [...courseInstances]
-          .filter(inst => inst.passed && inst.grade !== 'F')
-          .sort((a, b) => compareSemesters(a.semId, b.semId));
-        const passedInst = sortedPassed[sortedPassed.length - 1];
-        const gradeText = passedInst ? `(${escapeHTML(passedInst.grade || 'AA')})` : '';
+        const gradeText = latestGradedInst ? `(${escapeHTML(latestGradedInst.grade || 'AA')})` : '';
         statusBadge = `<span class="status-badge locked">${escapeHTML(t('passedStatus'))} ${gradeText}</span>`;
       } else if (hasFailedOnly) {
         statusBadge = `<span class="status-badge failed">${escapeHTML(t('failedStatus'))}</span>`;
@@ -3214,15 +3241,13 @@ function updateSidebarPool() {
         ` : ''}
         <div class="course-controls" style="margin-top: 4px;">
           ${statusBadge}
-          ${!isLocked ? `
-            <button type="button" class="mobile-term-pick-btn" onclick="openTermPickerModal('${escapeHTML(course.id)}'); event.stopPropagation();">
-              ${escapeHTML(t('addToTermBtn'))}
-            </button>
-          ` : ''}
+          <button type="button" class="mobile-term-pick-btn" onclick="openTermPickerModal('${escapeHTML(course.id)}'); event.stopPropagation();">
+            ${escapeHTML(t('addToTermBtn'))}
+          </button>
         </div>
       `;
 
-      if (!isLocked && !isMobile) {
+      if (!isMobile) {
         poolCard.addEventListener('dragstart', handlePoolDragStart);
         poolCard.addEventListener('dragend', handleDragEnd);
       }
@@ -7759,7 +7784,8 @@ function computeWhatIfBaseline() {
     const isPassed = isInstancePassed(inst);
     const isFailed = (effectiveGrade === 'F');
     const displayCode = (inst.customText && inst.customText.trim()) ? inst.customText.trim() : (course.code || '');
-    const normCode = normalizeCourseCodeStr(displayCode);
+    const hasSpecificElective = !!(inst.catalogCourse || (inst.customText && inst.customText.trim()));
+    const normCode = (!course.isElective || hasSpecificElective) ? normalizeCourseCodeStr(displayCode) : '';
     const entry = {
       courseId: inst.courseId,
       code: displayCode,
@@ -7832,7 +7858,7 @@ function computeWhatIfBaseline() {
   if (remainingCourses.length === 0) {
     getActiveCurriculumCourses().forEach(c => {
       const crd = Number(c.crd) || 0;
-      const normCode = normalizeCourseCodeStr(c.code || '');
+      const normCode = !c.isElective ? normalizeCourseCodeStr(c.code || '') : '';
       const isPassedByCode = normCode && passedCourseCodes.has(normCode);
       const isGradedByCode = normCode && gradedCourseCodes.has(normCode);
       if (crd > 0 && !latestGradedByCourse[c.id] && !latestPassedByCourse[c.id] && !isPassedByCode && !isGradedByCode && !seenRemainingIds.has(c.id) && !(normCode && seenRemainingCodes.has(normCode))) {
@@ -7843,9 +7869,9 @@ function computeWhatIfBaseline() {
     });
   }
 
-  // Repeat edilebilir dersler (CC, DC, DD veya F) - yalnızca dersin en güncel denemesi üzerinden
+  // Repeat edilebilir dersler (AA dışındaki tüm harf notları) - yalnızca dersin en güncel denemesi üzerinden
   const repeatableCourses = [];
-  const repeatGrades = new Set(['CC', 'DC', 'DD', 'F']);
+  const repeatGrades = new Set(['BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'F']);
   const seenRepeatCodes = new Set();
   Object.values(latestInstanceByCourse).forEach(item => {
     const latestForCode = item.normCode ? latestInstanceByCode[item.normCode] : null;
@@ -8138,8 +8164,8 @@ function renderWhatIfRepeatList() {
 
   if (baseline.repeatableCourses.length === 0) {
     listEl.innerHTML = `<div class="whatif-result-box">${isEn
-      ? 'No courses with CC, DC, DD, or F grades found in your plan.'
-      : 'Planında veya transkriptinde harf notu CC, DC, DD veya F olan ders bulunamadı.'}</div>`;
+      ? 'No repeatable courses (below AA) found in your plan.'
+      : 'Planında veya transkriptinde notu yükseltilebilecek (AA altı) ders bulunamadı.'}</div>`;
     return;
   }
 

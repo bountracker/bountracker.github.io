@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bountracker-cache-v14';
+const CACHE_NAME = 'bountracker-cache-v15';
 const CORE_SHELL = [
   '/',
   '/index.html',
