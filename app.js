@@ -267,6 +267,24 @@ const translations = {
     welcomeFeat4Title: "Önkoşul Ağacı & Güvenli Paylaşım",
     welcomeFeat4Desc: "Hangi dersin neleri kilitlediğini görselleştir; planını link, PNG veya JSON yedeği olarak paylaş.",
     welcomeWarningHtml: "<strong>Önemli Not:</strong> Müfredat ve önkoşul verileri bölüm sayfalarından derlenmiştir; dönemlik güncellemeler nedeniyle nadir de olsa farklılıklar bulunabilir. Eksik veya hatalı bir ders/önkoşul fark ederseniz <strong>Hata / Öneri Bildir</strong> butonundan bize iletebilirsiniz.",
+    welcomeSyncHtml: "<strong>Veri Kaydı &amp; Eşitleme:</strong> Verileriniz varsayılan olarak yalnızca bu tarayıcıda tutulur. Cihaz değiştirirken veya tarayıcı verileri silindiğinde planını kaybetmemek için <strong>\"Verileri Eşitle / Kaydet\"</strong> bölümünden kendine özel bir anahtar oluşturabilirsin.",
+    cloudSyncModalTitle: "☁️ Verileri Eşitle / Kaydet",
+    cloudSyncInfo1Html: "E-posta veya üyelik gerekmez. Tarayıcınızın <strong>\"güçlü parola öner\"</strong> özelliğini kullanarak bir giriş anahtarı oluşturmanız tavsiye edilir; dilerseniz kendi belirleyeceğiniz bir parolayı da kullanabilirsiniz.",
+    cloudSyncInfo2Html: "Girdiğiniz anahtar tek yönlü olarak şifrelenerek (hash'lenerek) eşleştirilir ve verileriniz bulutta güvenle saklanır. <strong>Anahtarınızı unutursanız planınıza erişilemez.</strong>",
+    cloudSyncKeyLabel: "Giriş Anahtarı",
+    cloudSyncKeyPlaceholder: "Giriş anahtarınızı girin veya oluşturun...",
+    cloudSyncSaveBtn: "☁️ Buluta Kaydet / Güncelle",
+    cloudSyncLoadBtn: "⬇️ Buluttan Getir / Yükle",
+    cloudSyncSaving: "Buluta kaydediliyor...",
+    cloudSyncLoading: "Buluttan getiriliyor...",
+    cloudSyncSaveSuccess: "✓ Planınız buluta başarıyla kaydedildi! Bu giriş anahtarıyla başka bir cihazdan planınıza erişebilirsiniz.",
+    cloudSyncLoadSuccess: "✓ Buluttaki planınız başarıyla yüklendi ve arayüz güncellendi!",
+    cloudSyncKeyRequired: "Lütfen bir giriş anahtarı girin.",
+    cloudSyncNotFound: "Bu giriş anahtarıyla eşleşen kayıtlı bir plan bulunamadı.",
+    cloudSyncSandboxBlocked: "Önizleme modundayken buluta kayıt yapılamaz. Önce kendi planınıza dönün.",
+    cloudSyncConfirmOverwrite: "Mevcut tarayıcınızda kayıtlı dersler var. Buluttan yüklenen plan mevcut verilerin üzerine yazılsın mı?",
+    cloudSyncInvalidData: "Buluttan gelen veri formatı geçersiz veya bozuk.",
+    cloudSyncErrorPrefix: "Eşitleme hatası: ",
     welcomeFeedbackBtn: "🐞 Hata / Öneri Bildir",
     welcomeStartBtn: "Devam Et →",
     deptOnboardingTitle: "🎓 Bölümünü Seç",
@@ -635,6 +653,24 @@ const translations = {
     welcomeFeat4Title: "Prereq Tree & Safe Sharing",
     welcomeFeat4Desc: "Visualize which courses unlock others; share your plan via link, PNG export, or JSON backup.",
     welcomeWarningHtml: "<strong>Important Note:</strong> Curriculum and prerequisite data are compiled from department pages; minor differences may rarely occur due to semesterly updates. If you spot a missing or incorrect course/prerequisite, let us know via the <strong>Report Bug / Suggestion</strong> button.",
+    welcomeSyncHtml: "<strong>Data Storage &amp; Sync:</strong> By default, your data is stored only in this browser. To avoid losing your plan when switching devices or clearing browser data, you can create a personal access key in the <strong>\"Sync / Save Data\"</strong> section.",
+    cloudSyncModalTitle: "☁️ Sync / Save Data",
+    cloudSyncInfo1Html: "No email or account required. We recommend using your browser's <strong>\"Suggest Strong Password\"</strong> feature to generate an access key, or you can enter a passphrase of your own.",
+    cloudSyncInfo2Html: "Your key is one-way hashed to match your record and your data is securely stored in the cloud. <strong>If you forget your key, your plan cannot be recovered.</strong>",
+    cloudSyncKeyLabel: "Access Key",
+    cloudSyncKeyPlaceholder: "Enter or generate your access key...",
+    cloudSyncSaveBtn: "☁️ Save / Update to Cloud",
+    cloudSyncLoadBtn: "⬇️ Load from Cloud",
+    cloudSyncSaving: "Saving to cloud...",
+    cloudSyncLoading: "Fetching from cloud...",
+    cloudSyncSaveSuccess: "✓ Your plan has been saved to the cloud! You can access it from any device using this key.",
+    cloudSyncLoadSuccess: "✓ Your cloud plan has been loaded and the interface has been updated!",
+    cloudSyncKeyRequired: "Please enter an access key.",
+    cloudSyncNotFound: "No saved plan was found matching this access key.",
+    cloudSyncSandboxBlocked: "Cannot save to cloud while in preview mode. Return to your own plan first.",
+    cloudSyncConfirmOverwrite: "You have existing courses saved in this browser. Overwrite local data with the plan from the cloud?",
+    cloudSyncInvalidData: "The data format received from the cloud is invalid.",
+    cloudSyncErrorPrefix: "Sync error: ",
     welcomeFeedbackBtn: "🐞 Report Bug / Suggestion",
     welcomeStartBtn: "Continue →",
     deptOnboardingTitle: "🎓 Select Your Department",
@@ -843,6 +879,8 @@ function applyStaticTranslations() {
   setText('dtLinkDesc', isEn ? 'Copy your 4-year plan as a single shareable link' : '4 yıllık planını tek linkle kopyala');
   setText('dtShareLabel', isEn ? 'JSON Backup / Import' : 'JSON Yedekle / Yükle');
   setText('dtShareDesc', isEn ? 'Export or restore your full plan as a JSON file' : 'Tüm planını JSON dosyası olarak dışa aktar veya geri yükle');
+  setText('dtCloudSyncLabel', isEn ? 'Sync / Save Data' : 'Verileri Eşitle / Kaydet');
+  setText('dtCloudSyncDesc', isEn ? 'Save your plan to the cloud or load from another device with an access key' : 'Giriş anahtarı ile planını buluta kaydet veya başka cihazdan getir');
   setText('dtGuideLabel', isEn ? 'Guide' : 'Rehber');
   setText('dtGuideDesc', isEn ? 'View quick start guide and tips' : 'Uygulama rehberi ve hızlı başlangıç ipuçları');
   setText('dtFeedbackLabel', isEn ? 'Report / Feedback' : 'Hata / Öneri');
@@ -948,6 +986,8 @@ function applyStaticTranslations() {
   setText('shareTranscriptDesc', t('shareTranscriptDesc'));
   setText('shareJsonImportBtn', t('shareJsonImportBtn'));
   setText('shareJsonImportDesc', t('shareJsonImportDesc'));
+  setText('shareCloudSyncTitle', isEn ? 'Sync / Save Data (Cloud)' : 'Verileri Eşitle / Kaydet (Bulut)');
+  setText('shareCloudSyncDesc', isEn ? 'Store your plan in the cloud or load it on another device using an access key — no account needed.' : 'Üyelik gerekmeden giriş anahtarı ile planını bulutta sakla veya başka cihazdan yükle.');
   setText('shareCancelBtn', t('shareCancelBtn'));
 
   setText('mobileCatalogTitle', t('mobileCatalogTitle'));
@@ -972,6 +1012,8 @@ function applyStaticTranslations() {
   setText('catExportJsonSub', t('catExportJsonSub'));
   setText('catImportJsonTitle', t('catImportJsonTitle'));
   setText('catImportJsonSub', t('catImportJsonSub'));
+  setText('catCloudSyncTitle', isEn ? 'Sync / Save Data' : 'Verileri Eşitle / Kaydet');
+  setText('catCloudSyncSub', isEn ? 'Cloud sync' : 'Bulut eşitleme');
   setText('catFeedbackTitle', t('catFeedbackTitle'));
   setText('catFeedbackSub', t('catFeedbackSub'));
   setText('catResetTitle', t('catResetTitle'));
@@ -992,6 +1034,24 @@ function applyStaticTranslations() {
   setText('welcomeFeat4Desc', t('welcomeFeat4Desc'));
   const welcomeWarningEl = document.getElementById('welcomeWarningText');
   if (welcomeWarningEl) welcomeWarningEl.innerHTML = t('welcomeWarningHtml');
+  const welcomeSyncEl = document.getElementById('welcomeSyncText');
+  if (welcomeSyncEl) welcomeSyncEl.innerHTML = t('welcomeSyncHtml');
+  setText('cloudSyncModalTitle', t('cloudSyncModalTitle'));
+  const csInfo1 = document.getElementById('cloudSyncInfo1');
+  if (csInfo1) csInfo1.innerHTML = t('cloudSyncInfo1Html');
+  const csInfo2 = document.getElementById('cloudSyncInfo2');
+  if (csInfo2) csInfo2.innerHTML = t('cloudSyncInfo2Html');
+  setText('cloudSyncKeyLabel', t('cloudSyncKeyLabel'));
+  setAttr('cloudSyncKeyInput', 'placeholder', t('cloudSyncKeyPlaceholder'));
+  setText('cloudSyncCloseBtn', t('shareCancelBtn'));
+  const csSaveBtn = document.getElementById('cloudSyncSaveBtn');
+  if (csSaveBtn && !csSaveBtn.disabled) {
+    csSaveBtn.innerHTML = `<span>${escapeHTML(t('cloudSyncSaveBtn'))}</span>`;
+  }
+  const csLoadBtn = document.getElementById('cloudSyncLoadBtn');
+  if (csLoadBtn && !csLoadBtn.disabled) {
+    csLoadBtn.innerHTML = `<span>${escapeHTML(t('cloudSyncLoadBtn'))}</span>`;
+  }
   setText('welcomeFeedbackBtn', t('welcomeFeedbackBtn'));
   setText('welcomeStartBtn', t('welcomeStartBtn'));
   setText('deptOnboardingTitle', t('deptOnboardingTitle'));
@@ -6229,6 +6289,10 @@ document.addEventListener('keydown', (e) => {
     if (dmModal && dmModal.classList.contains('open')) {
       closeDmModal();
     }
+    const cloudSyncModal = document.getElementById('cloudSyncModal');
+    if (cloudSyncModal && cloudSyncModal.classList.contains('open')) {
+      closeCloudSyncModal();
+    }
   }
 });
 
@@ -6295,6 +6359,257 @@ async function handleFeedbackSubmit(event) {
       submitBtn.disabled = false;
       submitBtn.innerHTML = `<span>${escapeHTML(t('submit'))}</span>`;
     }
+  }
+}
+
+const SYNC_API_URL = "https://bountracker-api.vercel.app/api/sync";
+
+function setCloudSyncStatus(message, type = 'info') {
+  const statusEl = document.getElementById('cloudSyncStatus');
+  if (!statusEl) return;
+  statusEl.className = 'cloud-sync-status';
+  if (!message) {
+    statusEl.classList.add('is-hidden');
+    statusEl.innerHTML = '';
+    return;
+  }
+  if (type === 'loading') {
+    statusEl.classList.add('is-loading');
+    statusEl.innerHTML = `<span class="issue-spinner"></span><span>${escapeHTML(message)}</span>`;
+    return;
+  }
+  if (type === 'success') statusEl.classList.add('is-success');
+  else if (type === 'error') statusEl.classList.add('is-error');
+  else if (type === 'warning') statusEl.classList.add('is-warning');
+  statusEl.textContent = message;
+}
+
+function setCloudSyncLoading(isLoading, mode = 'save') {
+  const saveBtn = document.getElementById('cloudSyncSaveBtn');
+  const loadBtn = document.getElementById('cloudSyncLoadBtn');
+  const keyInput = document.getElementById('cloudSyncKeyInput');
+
+  if (saveBtn) {
+    saveBtn.disabled = isLoading;
+    saveBtn.innerHTML = isLoading && mode === 'save'
+      ? `<span class="issue-spinner"></span><span>${escapeHTML(t('cloudSyncSaving'))}</span>`
+      : `<span>${escapeHTML(t('cloudSyncSaveBtn'))}</span>`;
+  }
+  if (loadBtn) {
+    loadBtn.disabled = isLoading;
+    loadBtn.innerHTML = isLoading && mode === 'load'
+      ? `<span class="issue-spinner"></span><span>${escapeHTML(t('cloudSyncLoading'))}</span>`
+      : `<span>${escapeHTML(t('cloudSyncLoadBtn'))}</span>`;
+  }
+  if (keyInput) keyInput.disabled = isLoading;
+}
+
+function openCloudSyncModal() {
+  const modal = document.getElementById('cloudSyncModal');
+  if (!modal) return;
+  setCloudSyncStatus('');
+  setCloudSyncLoading(false);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    const keyInput = document.getElementById('cloudSyncKeyInput');
+    if (keyInput) keyInput.focus();
+  }, 120);
+}
+
+function closeCloudSyncModal() {
+  const modal = document.getElementById('cloudSyncModal');
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function handleCloudSyncBackdropClick(event) {
+  if (event.target && event.target.id === 'cloudSyncModal') {
+    closeCloudSyncModal();
+  }
+}
+
+function toggleCloudSyncKeyVisibility() {
+  const keyInput = document.getElementById('cloudSyncKeyInput');
+  const btn = document.getElementById('cloudSyncToggleVisBtn');
+  if (!keyInput) return;
+  const show = keyInput.type === 'password';
+  keyInput.type = show ? 'text' : 'password';
+  if (btn) btn.textContent = show ? '🙈' : '👁️';
+}
+
+async function saveToCloudSync() {
+  if (isSandboxMode) {
+    const msg = t('cloudSyncSandboxBlocked');
+    setCloudSyncStatus(msg, 'warning');
+    showToast(msg, 'warning', 3200);
+    return;
+  }
+
+  const keyInput = document.getElementById('cloudSyncKeyInput');
+  const key = keyInput ? keyInput.value.trim() : '';
+  if (!key) {
+    const msg = t('cloudSyncKeyRequired');
+    setCloudSyncStatus(msg, 'warning');
+    showToast(msg, 'warning', 3000);
+    if (keyInput) keyInput.focus();
+    return;
+  }
+
+  saveGlobalState();
+  const storageSnapshot = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k) storageSnapshot[k] = localStorage.getItem(k);
+  }
+
+  setCloudSyncLoading(true, 'save');
+  setCloudSyncStatus(t('cloudSyncSaving'), 'loading');
+
+  try {
+    const response = await fetch(SYNC_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key,
+        data: {
+          app: 'boun-program-tracker',
+          version: 1,
+          syncedAt: new Date().toISOString(),
+          storage: storageSnapshot
+        }
+      })
+    });
+
+    if (!response.ok) {
+      let errorMsg = `${t('serverError')} (${response.status})`;
+      try {
+        const errData = await response.json();
+        if (errData && (errData.error || errData.message)) {
+          errorMsg = errData.error || errData.message;
+        }
+      } catch (_) {}
+      throw new Error(errorMsg);
+    }
+
+    const okMsg = t('cloudSyncSaveSuccess');
+    setCloudSyncStatus(okMsg, 'success');
+    showToast(okMsg, 'success', 3400);
+  } catch (err) {
+    console.error('Cloud sync save error:', err);
+    const errMsg = `${t('cloudSyncErrorPrefix')}${err.message || t('tryAgain')}`;
+    setCloudSyncStatus(errMsg, 'error');
+    showToast(errMsg, 'error', 3600);
+  } finally {
+    setCloudSyncLoading(false);
+  }
+}
+
+async function loadFromCloudSync() {
+  const keyInput = document.getElementById('cloudSyncKeyInput');
+  const key = keyInput ? keyInput.value.trim() : '';
+  if (!key) {
+    const msg = t('cloudSyncKeyRequired');
+    setCloudSyncStatus(msg, 'warning');
+    showToast(msg, 'warning', 3000);
+    if (keyInput) keyInput.focus();
+    return;
+  }
+
+  setCloudSyncLoading(true, 'load');
+  setCloudSyncStatus(t('cloudSyncLoading'), 'loading');
+
+  try {
+    const response = await fetch(`${SYNC_API_URL}?key=${encodeURIComponent(key)}`, {
+      method: 'GET'
+    });
+
+    if (response.status === 404) {
+      const notFoundMsg = t('cloudSyncNotFound');
+      setCloudSyncStatus(notFoundMsg, 'warning');
+      showToast(notFoundMsg, 'warning', 3400);
+      return;
+    }
+
+    if (!response.ok) {
+      let errorMsg = `${t('serverError')} (${response.status})`;
+      try {
+        const errData = await response.json();
+        if (errData && (errData.error || errData.message)) {
+          errorMsg = errData.error || errData.message;
+        }
+      } catch (_) {}
+      throw new Error(errorMsg);
+    }
+
+    const resJson = await response.json();
+    let payload = resJson && resJson.data !== undefined ? resJson.data : resJson;
+    if (typeof payload === 'string') {
+      try {
+        payload = JSON.parse(payload);
+      } catch (_) {}
+    }
+
+    const storageObj = (payload && payload.storage && typeof payload.storage === 'object' && !Array.isArray(payload.storage))
+      ? payload.storage
+      : (payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : null);
+
+    if (!storageObj || Object.keys(storageObj).length === 0) {
+      throw new Error(t('cloudSyncInvalidData'));
+    }
+
+    const hasLocalCourses = (globalState[currentDept]?.instances || []).length > 0;
+    if (hasLocalCourses) {
+      const confirmed = await showConfirmModal(t('cloudSyncConfirmOverwrite'), { danger: true });
+      if (!confirmed) {
+        setCloudSyncStatus('');
+        return;
+      }
+    }
+
+    Object.keys(storageObj).forEach((k) => {
+      const val = storageObj[k];
+      if (val !== undefined && val !== null) {
+        localStorage.setItem(k, typeof val === 'string' ? val : JSON.stringify(val));
+      }
+    });
+
+    const restoredScenario = initScenariosState();
+    currentDept = (restoredScenario.currentDept && departmentsData[restoredScenario.currentDept])
+      ? restoredScenario.currentDept
+      : (Object.keys(departmentsData)[0] || 'math');
+    globalState = restoredScenario.globalState || {};
+    isSandboxMode = false;
+
+    const deptSelect = document.getElementById('deptSelect');
+    if (deptSelect) deptSelect.value = currentDept;
+
+    const restoredLang = localStorage.getItem('boun_lang');
+    if (restoredLang === 'en' || restoredLang === 'tr') {
+      currentLang = restoredLang;
+    }
+    isDashPinned = localStorage.getItem('boun_pin_dash_card') === 'true';
+
+    if (typeof applyTheme === 'function') {
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+    }
+    if (typeof applyLanguage === 'function') {
+      applyLanguage();
+    }
+    initUI();
+
+    const okMsg = t('cloudSyncLoadSuccess');
+    setCloudSyncStatus(okMsg, 'success');
+    showToast(okMsg, 'success', 3400);
+  } catch (err) {
+    console.error('Cloud sync load error:', err);
+    const errMsg = `${t('cloudSyncErrorPrefix')}${err.message || t('tryAgain')}`;
+    setCloudSyncStatus(errMsg, 'error');
+    showToast(errMsg, 'error', 3600);
+  } finally {
+    setCloudSyncLoading(false);
   }
 }
 

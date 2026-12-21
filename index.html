@@ -434,6 +434,13 @@
                   <span id="shareJsonImportDesc">Daha önce indirdiğiniz JSON plan yedeğini geri yükleyin.</span>
                 </div>
               </button>
+              <button type="button" id="shareCloudSyncBtn" class="share-option-card" onclick="closeShareModal(); openCloudSyncModal()">
+                <div class="share-option-icon" style="background: var(--badge-blue-bg, rgba(37, 99, 235, 0.12));">☁️</div>
+                <div class="share-option-content">
+                  <strong id="shareCloudSyncTitle">Verileri Eşitle / Kaydet (Bulut)</strong>
+                  <span id="shareCloudSyncDesc">Üyelik gerekmeden giriş anahtarı ile planını bulutta sakla veya başka cihazdan yükle.</span>
+                </div>
+              </button>
             </div>
           </div>
         </div>
@@ -554,6 +561,13 @@
               <span class="dt-card-text">
                 <strong id="dtShareLabel">JSON Yedekle / Yükle</strong>
                 <span id="dtShareDesc">Tüm planını JSON dosyası olarak dışa aktar veya geri yükle</span>
+              </span>
+            </button>
+            <button type="button" id="dtCloudSyncBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openCloudSyncModal()">
+              <span class="dt-card-icon">☁️</span>
+              <span class="dt-card-text">
+                <strong id="dtCloudSyncLabel">Verileri Eşitle / Kaydet</strong>
+                <span id="dtCloudSyncDesc">Giriş anahtarı ile planını buluta kaydet veya başka cihazdan getir</span>
               </span>
             </button>
           </div>
@@ -912,6 +926,11 @@
               <span class="cat-title" id="catImportJsonTitle">JSON Yükle</span>
               <span class="cat-sub" id="catImportJsonSub">Yedeği geri yükle</span>
             </button>
+            <button type="button" id="catalogCloudSyncCard" class="catalog-card cat-card-blue" onclick="closeMobileCatalog(); openCloudSyncModal()">
+              <span class="cat-icon">☁️</span>
+              <span class="cat-title" id="catCloudSyncTitle">Verileri Eşitle / Kaydet</span>
+              <span class="cat-sub" id="catCloudSyncSub">Bulut eşitleme</span>
+            </button>
           </div>
         </div>
 
@@ -988,6 +1007,10 @@
         <div class="welcome-warning-box">
           <span class="welcome-warning-icon">⚠️</span>
           <p id="welcomeWarningText"><strong>Önemli Not:</strong> Müfredat ve önkoşul verileri bölüm sayfalarından derlenmiştir; dönemlik güncellemeler nedeniyle nadir de olsa farklılıklar bulunabilir. Eksik veya hatalı bir ders/önkoşul fark ederseniz <strong>Hata / Öneri Bildir</strong> butonundan bize iletebilirsiniz.</p>
+        </div>
+        <div class="welcome-sync-box">
+          <span class="welcome-sync-icon">☁️</span>
+          <p id="welcomeSyncText"><strong>Veri Kaydı &amp; Eşitleme:</strong> Verileriniz varsayılan olarak yalnızca bu tarayıcıda tutulur. Cihaz değiştirirken veya tarayıcı verileri silindiğinde planını kaybetmemek için <strong>"Verileri Eşitle / Kaydet"</strong> bölümünden kendine özel bir anahtar oluşturabilirsin.</p>
         </div>
       </div>
       <div class="modal-footer welcome-footer">
@@ -1079,6 +1102,43 @@
     </div>
   </div>
 
+  <div id="cloudSyncModal" class="modal-backdrop" onclick="handleCloudSyncBackdropClick(event)">
+    <div class="modal-dialog cloud-sync-dialog" role="dialog" aria-modal="true" aria-labelledby="cloudSyncModalTitle">
+      <div class="modal-header">
+        <h3 id="cloudSyncModalTitle">☁️ Verileri Eşitle / Kaydet</h3>
+        <button type="button" class="modal-close-btn" onclick="closeCloudSyncModal()" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body cloud-sync-body">
+        <div class="cloud-sync-info-box">
+          <p id="cloudSyncInfo1">E-posta veya üyelik gerekmez. Tarayıcınızın <strong>"güçlü parola öner"</strong> özelliğini kullanarak bir giriş anahtarı oluşturmanız tavsiye edilir; dilerseniz kendi belirleyeceğiniz bir parolayı da kullanabilirsiniz.</p>
+          <p id="cloudSyncInfo2">Girdiğiniz anahtar tek yönlü olarak şifrelenerek (hash'lenerek) eşleştirilir ve verileriniz bulutta güvenle saklanır. <strong>Anahtarınızı unutursanız planınıza erişilemez.</strong></p>
+        </div>
+        <form id="cloudSyncForm" class="cloud-sync-form" onsubmit="return false;">
+          <input type="text" name="username" value="Boğaziçi Tracker Planı" autocomplete="username" style="display:none;">
+          <div class="form-group">
+            <label id="cloudSyncKeyLabel" for="cloudSyncKeyInput">Giriş Anahtarı</label>
+            <div class="cloud-sync-input-wrap">
+              <input type="password" id="cloudSyncKeyInput" name="password" class="form-control" autocomplete="new-password" placeholder="Giriş anahtarınızı girin veya oluşturun...">
+              <button type="button" id="cloudSyncToggleVisBtn" class="cloud-sync-vis-btn" onclick="toggleCloudSyncKeyVisibility()" aria-label="Anahtarı Göster / Gizle" title="Göster / Gizle">👁️</button>
+            </div>
+          </div>
+          <div id="cloudSyncStatus" class="cloud-sync-status is-hidden" role="status" aria-live="polite"></div>
+          <div class="cloud-sync-actions">
+            <button type="button" id="cloudSyncSaveBtn" class="btn-submit-issue cloud-sync-save-btn" onclick="saveToCloudSync()">
+              <span>☁️ Buluta Kaydet / Güncelle</span>
+            </button>
+            <button type="button" id="cloudSyncLoadBtn" class="btn-cancel-issue cloud-sync-load-btn" onclick="loadFromCloudSync()">
+              <span>⬇️ Buluttan Getir / Yükle</span>
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cloudSyncCloseBtn" class="btn-cancel-issue" onclick="closeCloudSyncModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <div id="appConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle">
     <div class="modal-dialog confirm-modal-dialog">
       <div class="modal-header">
@@ -1103,6 +1163,6 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="./app.js?v=15"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>
