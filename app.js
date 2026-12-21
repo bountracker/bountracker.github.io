@@ -257,12 +257,19 @@ const translations = {
     catGuideTitle: "Rehber",
     catGuideSub: "İlk açılış kılavuzu",
     welcomeTitle: "Boğaziçi Tracker'a Hoş Geldiniz",
-    welcomeSubtitle: "Dönemlik ders planınızı, önkoşulları ve yandal ilerlemenizi kolayca takip edin.",
-    welcomeBullet1: "Planınız varsayılan olarak yalnızca bu tarayıcıda saklanır.",
-    welcomeBullet2: "Cihaz değiştirmek veya veri kaybını önlemek için üst bardaki \"Verileri Eşitle\" seçeneğini kullanabilirsiniz.",
+    welcomeSubtitle: "Boğaziçi Üniversitesi öğrencileri için sade ve hızlı ders planlama aracı.",
+    welcomeFeat1Title: "Dönemlik Planlama & GPA",
+    welcomeFeat1Desc: "Sürükle-bırak ders planlama, anlık not ortalaması ve hedef GNO simülasyonu.",
+    welcomeFeat2Title: "Önkoşul Ağacı",
+    welcomeFeat2Desc: "Hangi dersi alabileceğinizi ve ders zincirlerini görsel olarak inceleyin.",
+    welcomeFeat3Title: "ÇAP & Yandal Takibi",
+    welcomeFeat3Desc: "Çift anadal ve yandal müfredatlarını aynı plan üzerinde yönetin.",
+    welcomeFeat4Title: "Üyeliksiz Bulut Eşitleme",
+    welcomeFeat4Desc: "Üyelik veya e-posta olmadan tek bir erişim anahtarıyla tüm cihazlarda senkronizasyon.",
+    welcomeStorageNote: "Verileriniz varsayılan olarak bu tarayıcıda saklanır. Kaybetmemek için üst bardaki 'Verileri Eşitle' seçeneğini kullanabilirsiniz.",
     cloudSyncModalTitle: "Bulut Eşitleme",
     cloudSyncInfo1Html: "E-posta veya üyelik gerekmez. Tarayıcınızın 'güçlü parola öner' özelliğini kullanarak bir erişim anahtarı oluşturun; şifre yöneticiniz bu anahtarı kaydettiğinde diğer cihazlarınızdan da planınıza kolayca erişebilirsiniz.",
-    cloudSyncInfo2Html: "Anahtarınız tek yönlü şifrelenerek (SHA-256) eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.",
+    cloudSyncInfo2Html: "Anahtarınız tek yönlü olarak şifrelenerek eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.",
     cloudSyncKeyLabel: "Erişim Anahtarı",
     cloudSyncKeyPlaceholder: "Erişim anahtarı oluşturun veya girin",
     cloudSyncSaveBtn: "Buluta Kaydet",
@@ -275,6 +282,7 @@ const translations = {
     cloudSyncDisconnected: "Bulut eşitleme bağlantısı kesildi.",
     cloudSyncHeaderBtn: "Verileri Eşitle",
     cloudSyncHeaderSynced: "✓ Veriler Eşit",
+    cloudSyncHeaderSyncing: "Eşitleniyor...",
     cloudSyncMobileSub: "Bulut eşitleme",
     cloudSyncMobileSubActive: "Bulut eşitleme aktif",
     cloudSyncReminderToast: "Verileriniz yalnızca bu tarayıcıda saklanıyor. Kaybetmemek için eşitleme yapın.",
@@ -642,14 +650,21 @@ const translations = {
     catGuideTitle: "Guide",
     catGuideSub: "Quick start walkthrough",
     welcomeTitle: "Welcome to Boğaziçi Tracker",
-    welcomeSubtitle: "Easily track your semesterly course plan, prerequisites, and minor progress.",
-    welcomeBullet1: "Your plan is stored only in this browser by default.",
-    welcomeBullet2: "To switch devices or prevent data loss, use \"Sync Data\" in the top bar.",
+    welcomeSubtitle: "A clean and fast course planning tool for Boğaziçi University students.",
+    welcomeFeat1Title: "Term Planning & GPA",
+    welcomeFeat1Desc: "Drag-and-drop course planning, live GPA calculation, and target GPA simulation.",
+    welcomeFeat2Title: "Prerequisite Tree",
+    welcomeFeat2Desc: "Visually explore course chains and see which courses you can take next.",
+    welcomeFeat3Title: "Double Major & Minor",
+    welcomeFeat3Desc: "Manage double major and minor curricula together on a single plan.",
+    welcomeFeat4Title: "Account-Free Cloud Sync",
+    welcomeFeat4Desc: "Sync across all your devices with a single access key — no account or email needed.",
+    welcomeStorageNote: "Your data is stored in this browser by default. Use \"Sync Data\" in the top bar to avoid losing your plan.",
     cloudSyncModalTitle: "Cloud Sync",
-    cloudSyncInfo1Html: "No email or account required. Use your browser's 'Suggest Strong Password' feature to create an access key; once saved in your password manager, you can easily access your plan from other devices.",
-    cloudSyncInfo2Html: "Your key is one-way hashed (SHA-256). If you forget your key, your data cannot be recovered.",
+    cloudSyncInfo1Html: "No email or account required. Use your browser's strong password suggestion to create an access key; when saved to your password manager, you can easily access your plan from other devices.",
+    cloudSyncInfo2Html: "Your key is encrypted one-way to match your data. If you lose your key, your plan cannot be recovered.",
     cloudSyncKeyLabel: "Access Key",
-    cloudSyncKeyPlaceholder: "Create or enter an access key",
+    cloudSyncKeyPlaceholder: "Create or enter access key",
     cloudSyncSaveBtn: "Save to Cloud",
     cloudSyncLoadBtn: "Load from Cloud",
     cloudSyncDisconnectBtn: "Disconnect",
@@ -659,10 +674,11 @@ const translations = {
     cloudSyncLoadSuccess: "✓ Your cloud plan has been loaded and the interface has been updated.",
     cloudSyncDisconnected: "Cloud sync disconnected.",
     cloudSyncHeaderBtn: "Sync Data",
-    cloudSyncHeaderSynced: "✓ Data Synced",
+    cloudSyncHeaderSynced: "✓ Synced",
+    cloudSyncHeaderSyncing: "Syncing...",
     cloudSyncMobileSub: "Cloud sync",
     cloudSyncMobileSubActive: "Cloud sync active",
-    cloudSyncReminderToast: "Your data is stored only in this browser. Sync to avoid losing it.",
+    cloudSyncReminderToast: "Your data is stored only in this browser. Sync it to avoid losing your plan.",
     cloudSyncReminderBtn: "Sync",
     cloudSyncKeyRequired: "Please enter an access key.",
     cloudSyncNotFound: "No saved plan was found matching this access key.",
@@ -1022,8 +1038,15 @@ function applyStaticTranslations() {
   setText('catGuideSub', t('catGuideSub'));
   setText('welcomeTitle', t('welcomeTitle'));
   setText('welcomeSubtitle', t('welcomeSubtitle'));
-  setText('welcomeBullet1', t('welcomeBullet1'));
-  setText('welcomeBullet2', t('welcomeBullet2'));
+  setText('welcomeFeat1Title', t('welcomeFeat1Title'));
+  setText('welcomeFeat1Desc', t('welcomeFeat1Desc'));
+  setText('welcomeFeat2Title', t('welcomeFeat2Title'));
+  setText('welcomeFeat2Desc', t('welcomeFeat2Desc'));
+  setText('welcomeFeat3Title', t('welcomeFeat3Title'));
+  setText('welcomeFeat3Desc', t('welcomeFeat3Desc'));
+  setText('welcomeFeat4Title', t('welcomeFeat4Title'));
+  setText('welcomeFeat4Desc', t('welcomeFeat4Desc'));
+  setText('welcomeStorageNote', t('welcomeStorageNote'));
   setText('cloudSyncModalTitle', t('cloudSyncModalTitle'));
   const csInfo1 = document.getElementById('cloudSyncInfo1');
   if (csInfo1) csInfo1.innerHTML = t('cloudSyncInfo1Html');
@@ -1032,7 +1055,6 @@ function applyStaticTranslations() {
   setText('cloudSyncKeyLabel', t('cloudSyncKeyLabel'));
   setAttr('cloudSyncKeyInput', 'placeholder', t('cloudSyncKeyPlaceholder'));
   setText('cloudSyncDisconnectBtn', t('cloudSyncDisconnectBtn'));
-  setText('cloudSyncCloseBtn', t('shareCancelBtn'));
   const csSaveBtn = document.getElementById('cloudSyncSaveBtn');
   if (csSaveBtn && !csSaveBtn.disabled) {
     csSaveBtn.innerHTML = `<span>${escapeHTML(t('cloudSyncSaveBtn'))}</span>`;
@@ -6371,10 +6393,12 @@ async function handleFeedbackSubmit(event) {
 const SYNC_API_URL = "https://bountracker-api.vercel.app/api/sync";
 const CLOUD_SYNC_KEY_STORAGE = 'boun_cloud_sync_key_v1';
 const SYNC_REMINDER_COOLDOWN_MS = 60000;
+const SYNC_BG_DEBOUNCE_MS = 3000;
 let cloudSyncBootReady = false;
 let cloudSyncBgTimer = null;
 let cloudSyncReminderTimer = null;
 let lastSyncReminderAt = 0;
+let isCloudSyncingInBg = false;
 
 function getActiveCloudSyncKey() {
   try {
@@ -6398,6 +6422,7 @@ function clearActiveCloudSyncKey() {
     localStorage.removeItem(CLOUD_SYNC_KEY_STORAGE);
   } catch (e) {}
   clearTimeout(cloudSyncBgTimer);
+  isCloudSyncingInBg = false;
   updateCloudSyncUIState();
 }
 
@@ -6408,10 +6433,13 @@ function updateCloudSyncUIState() {
   const headerBtn = document.getElementById('headerCloudSyncBtn');
   const headerLabel = document.getElementById('headerCloudSyncLabel');
   if (headerBtn) {
-    headerBtn.classList.toggle('is-synced', isSynced);
+    headerBtn.classList.toggle('is-syncing', isSynced && isCloudSyncingInBg);
+    headerBtn.classList.toggle('is-synced', isSynced && !isCloudSyncingInBg);
     const dot = headerBtn.querySelector('.header-sync-dot');
     if (dot) dot.style.display = isSynced ? 'none' : 'inline';
-    const labelText = isSynced ? t('cloudSyncHeaderSynced') : t('cloudSyncHeaderBtn');
+    const labelText = !isSynced
+      ? t('cloudSyncHeaderBtn')
+      : (isCloudSyncingInBg ? t('cloudSyncHeaderSyncing') : t('cloudSyncHeaderSynced'));
     if (headerLabel) headerLabel.textContent = labelText;
     headerBtn.title = labelText;
     headerBtn.setAttribute('aria-label', labelText);
@@ -6420,15 +6448,20 @@ function updateCloudSyncUIState() {
   const catTitle = document.getElementById('catCloudSyncTitle');
   const catSub = document.getElementById('catCloudSyncSub');
   if (catTitle) {
-    catTitle.textContent = isSynced ? t('cloudSyncHeaderSynced') : t('cloudSyncHeaderBtn');
+    catTitle.textContent = !isSynced
+      ? t('cloudSyncHeaderBtn')
+      : (isCloudSyncingInBg ? t('cloudSyncHeaderSyncing') : t('cloudSyncHeaderSynced'));
   }
   if (catSub) {
     catSub.textContent = isSynced ? t('cloudSyncMobileSubActive') : t('cloudSyncMobileSub');
   }
 
+  const syncFooter = document.getElementById('cloudSyncFooter');
+  if (syncFooter) {
+    syncFooter.classList.toggle('is-hidden', !isSynced);
+  }
   const disconnectBtn = document.getElementById('cloudSyncDisconnectBtn');
   if (disconnectBtn) {
-    disconnectBtn.classList.toggle('is-hidden', !isSynced);
     disconnectBtn.textContent = t('cloudSyncDisconnectBtn');
   }
 }
@@ -6456,6 +6489,8 @@ function scheduleBackgroundCloudSync() {
   cloudSyncBgTimer = setTimeout(async () => {
     const keyNow = getActiveCloudSyncKey();
     if (!keyNow || isSandboxMode) return;
+    isCloudSyncingInBg = true;
+    updateCloudSyncUIState();
     try {
       await fetch(SYNC_API_URL, {
         method: 'POST',
@@ -6467,8 +6502,11 @@ function scheduleBackgroundCloudSync() {
       });
     } catch (err) {
       console.warn('Background cloud sync skipped:', err);
+    } finally {
+      isCloudSyncingInBg = false;
+      updateCloudSyncUIState();
     }
-  }, 1400);
+  }, SYNC_BG_DEBOUNCE_MS);
 }
 
 function maybeShowSyncReminderToast() {

@@ -966,15 +966,42 @@
       <div class="modal-header welcome-modal-header">
         <div class="welcome-header-text">
           <h3 id="welcomeTitle">Boğaziçi Tracker'a Hoş Geldiniz</h3>
-          <p id="welcomeSubtitle" class="welcome-subtitle">Dönemlik ders planınızı, önkoşulları ve yandal ilerlemenizi kolayca takip edin.</p>
+          <p id="welcomeSubtitle" class="welcome-subtitle">Boğaziçi Üniversitesi öğrencileri için sade ve hızlı ders planlama aracı.</p>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeWelcomeModal(true)" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body welcome-modal-body">
-        <ul class="welcome-bullets-list">
-          <li id="welcomeBullet1">Planınız varsayılan olarak yalnızca bu tarayıcıda saklanır.</li>
-          <li id="welcomeBullet2">Cihaz değiştirmek veya veri kaybını önlemek için üst bardaki "Verileri Eşitle" seçeneğini kullanabilirsiniz.</li>
-        </ul>
+        <div class="welcome-features-grid welcome-compact-grid">
+          <div class="welcome-feature-card">
+            <div class="welcome-feature-icon">📅</div>
+            <div class="welcome-feature-content">
+              <h4 id="welcomeFeat1Title">Dönemlik Planlama &amp; GPA</h4>
+              <p id="welcomeFeat1Desc">Sürükle-bırak ders planlama, anlık not ortalaması ve hedef GNO simülasyonu.</p>
+            </div>
+          </div>
+          <div class="welcome-feature-card">
+            <div class="welcome-feature-icon">🕸️</div>
+            <div class="welcome-feature-content">
+              <h4 id="welcomeFeat2Title">Önkoşul Ağacı</h4>
+              <p id="welcomeFeat2Desc">Hangi dersi alabileceğinizi ve ders zincirlerini görsel olarak inceleyin.</p>
+            </div>
+          </div>
+          <div class="welcome-feature-card">
+            <div class="welcome-feature-icon">🎓</div>
+            <div class="welcome-feature-content">
+              <h4 id="welcomeFeat3Title">ÇAP &amp; Yandal Takibi</h4>
+              <p id="welcomeFeat3Desc">Çift anadal ve yandal müfredatlarını aynı plan üzerinde yönetin.</p>
+            </div>
+          </div>
+          <div class="welcome-feature-card">
+            <div class="welcome-feature-icon">☁️</div>
+            <div class="welcome-feature-content">
+              <h4 id="welcomeFeat4Title">Üyeliksiz Bulut Eşitleme</h4>
+              <p id="welcomeFeat4Desc">Üyelik veya e-posta olmadan tek bir erişim anahtarıyla tüm cihazlarda senkronizasyon.</p>
+            </div>
+          </div>
+        </div>
+        <p id="welcomeStorageNote" class="welcome-storage-note">Verileriniz varsayılan olarak bu tarayıcıda saklanır. Kaybetmemek için üst bardaki 'Verileri Eşitle' seçeneğini kullanabilirsiniz.</p>
       </div>
       <div class="modal-footer welcome-footer welcome-footer-compact">
         <button type="button" id="welcomeStartBtn" class="btn-submit-issue welcome-start-btn" onclick="continueFromWelcomeModal()">Başla</button>
@@ -1070,7 +1097,7 @@
       <div class="modal-body cloud-sync-body">
         <div class="cloud-sync-info-box">
           <p id="cloudSyncInfo1">E-posta veya üyelik gerekmez. Tarayıcınızın 'güçlü parola öner' özelliğini kullanarak bir erişim anahtarı oluşturun; şifre yöneticiniz bu anahtarı kaydettiğinde diğer cihazlarınızdan da planınıza kolayca erişebilirsiniz.</p>
-          <p id="cloudSyncInfo2" class="cloud-sync-warn-note">Anahtarınız tek yönlü şifrelenerek (SHA-256) eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.</p>
+          <p id="cloudSyncInfo2" class="cloud-sync-warn-note">Anahtarınız tek yönlü olarak şifrelenerek eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.</p>
         </div>
         <form id="cloudSyncForm" class="cloud-sync-form" onsubmit="return false;">
           <input type="text" name="username" value="Boğaziçi Tracker Planı" autocomplete="username" style="display:none;">
@@ -1092,9 +1119,8 @@
           </div>
         </form>
       </div>
-      <div class="modal-footer cloud-sync-footer">
-        <button type="button" id="cloudSyncDisconnectBtn" class="btn-cancel-issue cloud-sync-disconnect-btn is-hidden" onclick="disconnectCloudSync()">Bağlantıyı Kes</button>
-        <button type="button" id="cloudSyncCloseBtn" class="btn-cancel-issue" onclick="closeCloudSyncModal()">Kapat</button>
+      <div id="cloudSyncFooter" class="modal-footer cloud-sync-footer is-hidden">
+        <button type="button" id="cloudSyncDisconnectBtn" class="btn-cancel-issue cloud-sync-disconnect-btn" onclick="disconnectCloudSync()">Bağlantıyı Kes</button>
       </div>
     </div>
   </div>
@@ -1123,6 +1149,6 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="./app.js?v=18"></script>
+  <script src="./app.js?v=19"></script>
 </body>
 </html>

@@ -6504,33 +6504,95 @@ body {
   color: #6ee7b7;
 }
 
-/* Compact Single-Screen Onboarding Modal */
+.header-cloud-sync-btn.is-syncing {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #1d4ed8;
+}
+
+[data-theme="dark"] .header-cloud-sync-btn.is-syncing {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #93c5fd;
+}
+
+/* Compact Single-Screen 2x2 Onboarding Modal */
 #welcomeModal .welcome-modal-dialog {
-  max-width: 460px;
+  max-width: 560px;
 }
 
 #welcomeModal .welcome-modal-header {
-  padding: 18px 20px 12px;
+  padding: 16px 20px 12px;
 }
 
 #welcomeModal .welcome-modal-body {
-  padding: 14px 20px;
+  padding: 14px 20px 12px;
+  gap: 10px;
 }
 
-.welcome-bullets-list {
+.welcome-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.welcome-compact-grid .welcome-feature-card {
+  padding: 10px 12px;
+  gap: 9px;
+  border-radius: 10px;
+}
+
+.welcome-compact-grid .welcome-feature-icon {
+  font-size: 1.2rem;
+}
+
+.welcome-compact-grid .welcome-feature-content h4 {
+  font-size: 0.84rem;
+  margin-bottom: 2px;
+}
+
+.welcome-compact-grid .welcome-feature-content p {
+  font-size: 0.76rem;
+  line-height: 1.38;
   margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.86rem;
-  line-height: 1.5;
   color: var(--text-secondary);
+}
+
+.welcome-storage-note {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: center;
 }
 
 .welcome-footer-compact {
   justify-content: flex-end;
-  padding: 12px 20px 16px;
+  padding: 10px 20px 14px;
+}
+
+@media (max-width: 540px) {
+  .welcome-compact-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .welcome-compact-grid .welcome-feature-card {
+    padding: 8px 10px;
+  }
+
+  #welcomeModal .welcome-modal-header {
+    padding: 14px 16px 10px;
+  }
+
+  #welcomeModal .welcome-modal-body {
+    padding: 12px 16px 10px;
+    gap: 8px;
+  }
+
+  .welcome-footer-compact {
+    padding: 10px 16px 12px;
+  }
 }
 
 /* Toast Action Button */
@@ -6559,7 +6621,11 @@ body {
 }
 
 .cloud-sync-footer {
-  justify-content: space-between;
+  justify-content: flex-start;
+}
+
+.cloud-sync-footer.is-hidden {
+  display: none;
 }
 
 .cloud-sync-disconnect-btn {
@@ -6574,10 +6640,6 @@ body {
 [data-theme="dark"] .cloud-sync-disconnect-btn {
   color: #fca5a5;
   border-color: rgba(248, 113, 113, 0.4);
-}
-
-.cloud-sync-disconnect-btn.is-hidden {
-  display: none;
 }
 
 /* Mobile & Tablet Modal Virtual Keyboard Visibility & Scroll Fix */
