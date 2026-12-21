@@ -46,7 +46,8 @@ let currentLang = (savedLang === 'tr' || savedLang === 'en')
 
 const translations = {
   tr: {
-    appSubtitle: "| Ders & GPA Takip",
+    pageTitle: "Boun Tracker | Boğaziçi Üniversitesi Ders, GNO & ÇAP Planlayıcı",
+    appSubtitle: "| Ders & GNO Takip",
     deptLabel: "Bölüm:",
     addMinor: "🎓 Yandal Ekle",
     minorBtnTitle: "Yandal Programı Seç / Düzenle",
@@ -75,13 +76,17 @@ const translations = {
     selectedCredits: "Seçilen Kredi",
     completed: "Tamamlanan",
     targetCredits: "Hedef Kredi",
+    creditUnit: "Kredi",
     courseUnit: "Ders",
+    courseUnitSingular: "Ders",
+    courseRemovedToast: (code) => `${code} kaldırıldı.`,
+    undoAction: "Geri Al",
     coursePool: "Ders Havuzu",
     termBlocks: "Dönem Blokları",
     termPrefix: "Dönem",
     summerLabel: "Yaz",
     notTaken: "• Alınmadı",
-    passedStatus: "🔒 Verildi",
+    passedStatus: "✓ Verildi",
     failedStatus: "✕ Verilmedi",
     plannedStatus: "• Döneme Eklendi",
     passedCheck: "Verdim",
@@ -142,7 +147,7 @@ const translations = {
     minorPreviewRemoved: "(Yandal seçilmedi veya mevcut yandal iptal edilecek.)",
     minorTotalCourses: "Toplam Ders:",
     minorCredits: "Kredi:",
-    minorAppGpa: "Başvuru GPA:",
+    minorAppGpa: "Başvuru GNO:",
     minorPrereq: "Önkoşul:",
     minorSampleDist: "Örnek Ders Dağılımı:",
     minorElectiveLabel: "Seçmeli",
@@ -165,7 +170,7 @@ const translations = {
     toastDmApplied: (name, count) => `✓ ${name} seçildi (${count} ders). Ek ÇAP dersleri sol paneldeki ilgili dönem bloklarına eklendi!`,
     toastDmRemoved: "ÇAP programı kaldırıldı.",
     dmModalTitle: "🎓 Çift Anadal Programı (ÇAP) Seç",
-    dmDataNotice: "ℹ️ Bilgi: Mevcut veri eksikliği nedeniyle bazı bölümlerin ÇAP programları sisteme henüz yüklenmemiştir. Aradığınız ÇAP programını listede göremiyorsanız \"Hata / Öneri Bildir\" üzerinden bize iletebilirsiniz.",
+    dmDataNotice: "Bazı bölümlerin ÇAP verileri henüz eklenmedi. Eksik programları Hata / Öneri kısmından bildirebilirsin.",
     dmSelectLabel: "İkinci Anadal Programı:",
     dmSelectPlaceholder: "-- ÇAP Programı Seçiniz --",
     dmNoSelectionOption: "-- ÇAP Programı Seçiniz --",
@@ -215,16 +220,16 @@ const translations = {
     shareExportSectionTitle: "📤 Dışa Aktar & Paylaş",
     shareImportSectionTitle: "📥 İçe Aktar",
     sharePngBtn: "Görsel Olarak İndir (PNG)",
-    sharePngDesc: "Dönemleri ve ders planınızı yüksek çözünürlüklü özet görseli olarak indirin.",
+    sharePngDesc: "Planı PNG görseli olarak indir.",
     shareLinkBtn: "Paylaşılabilir Plan Linki Kopyala",
     shareLinkDesc: "Arkadaşın kendi verileri bozulmadan planını önizleyebilir",
     shareJsonExportBtn: "Yedek İndir (JSON)",
     shareJsonExportDesc: "Tüm planınızı ve notlarınızı JSON yedek dosyası olarak kaydedin.",
     shareTranscriptBtn: "BÜ / e-Devlet Transkripti Aktar (PDF / Metin)",
-    shareTranscriptDesc: "Transkript PDF dosyanızı yükleyin veya metni yapıştırarak derslerinizi otomatik aktarın.",
+    shareTranscriptDesc: "PDF yükle veya transkript metnini yapıştır.",
     shareJsonImportBtn: "Yedek Dosyası Yükle (JSON)",
     shareJsonImportDesc: "Daha önce indirdiğiniz JSON plan yedeğini geri yükleyin.",
-    mobileCatalogTitle: "⊞ Uygulama Kataloğu",
+    mobileCatalogTitle: "⊞ Menü",
     catSecAcademic: "Akademik Programlar",
     catSecSmart: "Akıllı Araçlar",
     catSecData: "Veri & Paylaşım",
@@ -258,7 +263,7 @@ const translations = {
     catGuideSub: "İlk açılış kılavuzu",
     welcomeTitle: "Boğaziçi Tracker'a Hoş Geldiniz",
     welcomeSubtitle: "Boğaziçi Üniversitesi öğrencileri için sade ve hızlı ders planlama aracı.",
-    welcomeFeat1Title: "Dönemlik Planlama & GPA",
+    welcomeFeat1Title: "Dönemlik Planlama & GNO",
     welcomeFeat1Desc: "Sürükle-bırak ders planlama, anlık not ortalaması ve hedef GNO simülasyonu.",
     welcomeFeat2Title: "Önkoşul Ağacı",
     welcomeFeat2Desc: "Hangi dersi alabileceğinizi ve ders zincirlerini görsel olarak inceleyin.",
@@ -268,8 +273,8 @@ const translations = {
     welcomeFeat4Desc: "Üyelik veya e-posta olmadan tek bir erişim anahtarıyla tüm cihazlarda senkronizasyon.",
     welcomeStorageNote: "Verileriniz varsayılan olarak bu tarayıcıda saklanır. Kaybetmemek için üst bardaki 'Verileri Eşitle' seçeneğini kullanabilirsiniz.",
     cloudSyncModalTitle: "Bulut Eşitleme",
-    cloudSyncInfo1Html: "E-posta veya üyelik gerekmez. Tarayıcınızın 'güçlü parola öner' özelliğini kullanarak bir erişim anahtarı oluşturun; şifre yöneticiniz bu anahtarı kaydettiğinde diğer cihazlarınızdan da planınıza kolayca erişebilirsiniz.",
-    cloudSyncInfo2Html: "Anahtarınız tek yönlü olarak şifrelenerek eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.",
+    cloudSyncInfo1Html: "Üyelik gerekmez. Tarayıcının önerdiği veya kendi belirlediğin bir anahtarla planını kaydedip diğer cihazlardan açabilirsin.",
+    cloudSyncInfo2Html: "Anahtarını unutursan verilerine tekrar erişemezsin.",
     cloudSyncKeyLabel: "Erişim Anahtarı",
     cloudSyncKeyPlaceholder: "Erişim anahtarı oluşturun veya girin",
     cloudSyncSaveBtn: "Buluta Kaydet",
@@ -283,6 +288,7 @@ const translations = {
     cloudSyncHeaderBtn: "Verileri Eşitle",
     cloudSyncHeaderSynced: "✓ Veriler Eşit",
     cloudSyncHeaderSyncing: "Eşitleniyor...",
+    cloudSyncHeaderError: "⚠️ Eşitleme Hatası",
     cloudSyncMobileSub: "Bulut eşitleme",
     cloudSyncMobileSubActive: "Bulut eşitleme aktif",
     cloudSyncReminderToast: "Verileriniz yalnızca bu tarayıcıda saklanıyor. Kaybetmemek için eşitleme yapın.",
@@ -293,6 +299,8 @@ const translations = {
     cloudSyncConfirmOverwrite: "Mevcut tarayıcınızda kayıtlı dersler var. Buluttan yüklenen plan mevcut verilerin üzerine yazılsın mı?",
     cloudSyncInvalidData: "Buluttan gelen veri formatı geçersiz veya bozuk.",
     cloudSyncErrorPrefix: "Eşitleme hatası: ",
+    storageQuotaError: "Tarayıcı depolama alanı dolu. Değişiklikleriniz kaydedilemeyebilir; lütfen gereksiz planları veya verileri temizleyin.",
+    storageWriteError: "Tarayıcı depolama alanına yazılamadı. Değişiklikleriniz kaydedilemeyebilir.",
     welcomeStartBtn: "Başla",
     deptOnboardingTitle: "🎓 Bölümünü Seç",
     deptOnboardingSubtitle: "Planlamaya başlamadan önce ana dal bölümünü seç. İstediğin zaman üst menüden değiştirebilirsin.",
@@ -316,11 +324,12 @@ const translations = {
     sandboxDeptDisabledTooltip: "Önizleme modunda bölüm değiştirilemez.",
     transcriptBtn: "📥 Transkript Aktar",
     transcriptBtnTitle: "e-Devlet veya BUIS'ten kopyaladığınız transkripti otomatik aktarın",
-    transcriptModalTitle: "📥 BÜ / e-Devlet Transkript Otomatik İçe Aktarıcı",
+    transcriptModalTitle: "📥 Transkript Aktar",
     transcriptGuide: "📌 <strong>e-Devlet</strong> (YÖKSİS Transkript Belgesi) veya <strong>BUIS</strong> transkript PDF dosyanızı yükleyin ya da sayfadaki tüm metni <code>Ctrl+A</code> ve <code>Ctrl+C</code> ile kopyalayıp aşağıdaki kutuya yapıştırın.",
     transcriptUploadTitle: "PDF Transkript Dosyasını Yükleyin",
     transcriptUploadSubtitle: "veya dosyayı buraya sürükleyip bırakın (e-Devlet / BUIS PDF)",
     transcriptUploadBtnText: "Dosya Seç",
+    transcriptPrivacyNote: "🔒 PDF dosyanız hiçbir sunucuya gönderilmez ve kaydedilmez; yalnızca kendi cihazınızda (tarayıcınızda) işlenir.",
     transcriptDividerText: "VEYA METİN OLARAK YAPIŞTIRIN",
     transcriptReadingPdf: "📄 PDF dosyası okunuyor ve ayrıştırılıyor...",
     transcriptPdfError: "PDF dosyası okunamadı. Lütfen geçerli bir transkript PDF dosyası yükleyin veya metni kopyalayıp yapıştırın.",
@@ -329,7 +338,7 @@ const translations = {
     transcriptPreviewBtn: "🔍 Önizle ve Ayrıştır",
     transcriptApplyBtn: "✅ Seçilenleri Plana Aktar",
     transcriptNoCoursesFound: "Transkript metninde ders bulunamadı. Lütfen e-Devlet veya BUIS transkript sayfasından kopyaladığınızdan emin olun.",
-    transcriptSummary: (termsCount, coursesCount) => `🎯 ${termsCount} Dönem, ${coursesCount} Ders Başarıyla Ayrıştırıldı`,
+    transcriptSummary: (termsCount, coursesCount) => `${termsCount} dönem, ${coursesCount} ders bulundu`,
     transcriptMatchedCurriculum: "Müfredat",
     transcriptMatchedElective: "Seçmeli Slotu",
     transcriptCustomCourse: "Yeni Seçmeli Ders Olarak Ekle",
@@ -341,7 +350,9 @@ const translations = {
     transcriptShiftUp: "+1 Dönem Kaydır ▶",
     transcriptGroupShiftDown: "⬅️ -1 Dönem",
     transcriptGroupShiftUp: "+1 Dönem ➡️",
-    transcriptTotalCredits: (crd) => `Toplam: ${crd} Cr`,
+    transcriptGroupShiftDownTitle: "-1 Dönem Kaydır",
+    transcriptGroupShiftUpTitle: "+1 Dönem Kaydır",
+    transcriptTotalCredits: (crd) => `Toplam: ${crd} Kredi`,
     transcriptTargetTerm: "Hedef",
     transcriptColCourse: "Ders",
     transcriptColTerm: "Dönem",
@@ -349,16 +360,19 @@ const translations = {
     transcriptColGrade: "Harf Notu",
     transcriptColStatus: "Verdim",
     transcriptColAction: "Sil",
+    transcriptRestoreAction: "Geri Al",
     transcriptGradeNone: "-- (Not Yok)",
     transcriptNewElectiveOpt: "➕ Yeni Seçmeli Ders Olarak Ekle",
+    transcriptOptgroupCurriculum: "Müfredat Dersleri",
+    transcriptOptgroupElectives: "Seçmeli Slotları",
     erasmusBtn: "Erasmus",
     erasmusActive: "Erasmus",
     erasmusTag: "🇪🇺 Erasmus / Exchange",
     erasmusActiveTitle: "Erasmus/Exchange dönemini kaldır",
-    erasmusInactiveTitle: "Bu dönemi Erasmus/Exchange dönemi olarak işaretle (Notlar EX sayılır, GPA etkilenmez)",
+    erasmusInactiveTitle: "Bu dönemi Erasmus/Exchange dönemi olarak işaretle (Notlar EX sayılır, GNO etkilenmez)",
     prereqTreeBtn: "🕸️ Önkoşul Ağacı",
     prereqTreeBtnTitle: "Derslerin önkoşul ağacını ve kilit zincirlerini görüntüleyin",
-    prereqTreeModalTitle: "🕸️ İnteraktif Önkoşul Ağacı",
+    prereqTreeModalTitle: "🕸️ Önkoşul Ağacı",
     ptLegPassed: "Geçildi",
     ptLegPlanned: "Planlandı",
     ptLegPending: "Alınmadı",
@@ -375,7 +389,7 @@ const translations = {
     undoAutoFillBtn: "↩️ Doldurmayı Geri Al",
     undoAutoFillBtnTitle: "Son otomatik doldurma işlemini geri al",
     autoFillModalTitle: "⚡ Kalan Dersleri Otomatik Doldur",
-    autoFillDesc: "Mevcut geçtiğiniz ve dönemlere yerleştirdiğiniz dersler korunur; yalnızca sol havuzda kalan dersler önkoşul sırasına ve açılış dönemine göre gelecek dönemlere dağıtılır.",
+    autoFillDesc: "Yerleştirdiğin dersler korunur; havuzdaki kalan dersler önkoşul sırasına göre boş dönemlere dağıtılır.",
     autoFillSummerLabel: "☀️ Yaz okullarına (1.3, 2.3, 3.3...) ders yerleştirilsin (Öncelik: TK, AE ve seçmeli dersler)",
     summerMaxCreditsLabel: "Yaz Maks. Kredi:",
     summerMaxCoursesLabel: "Yaz Maks. Ders:",
@@ -439,6 +453,7 @@ const translations = {
     autoFillUndone: "↩️ Otomatik doldurma geri alındı; önceki planınız yüklendi."
   },
   en: {
+    pageTitle: "Boun Tracker | Boğaziçi University Course, GPA & Double Major Planner",
     appSubtitle: "| Course & GPA Tracker",
     deptLabel: "Department:",
     addMinor: "🎓 Add Minor",
@@ -468,13 +483,17 @@ const translations = {
     selectedCredits: "Selected Credits",
     completed: "Completed",
     targetCredits: "Target Credits",
+    creditUnit: "Cr",
     courseUnit: "Courses",
+    courseUnitSingular: "Course",
+    courseRemovedToast: (code) => `${code} removed.`,
+    undoAction: "Undo",
     coursePool: "Course Pool",
     termBlocks: "Term Blocks",
     termPrefix: "Term",
     summerLabel: "Summer",
     notTaken: "• Not Taken",
-    passedStatus: "🔒 Passed",
+    passedStatus: "✓ Passed",
     failedStatus: "✕ Failed",
     plannedStatus: "• Planned",
     passedCheck: "Passed",
@@ -558,7 +577,7 @@ const translations = {
     toastDmApplied: (name, count) => `✓ ${name} selected (${count} courses). Extra DM courses added to course pool!`,
     toastDmRemoved: "Double Major program removed.",
     dmModalTitle: "🎓 Select Double Major Program",
-    dmDataNotice: "ℹ️ Note: Due to incomplete curriculum data, Double Major (DM) programs for some departments have not been uploaded yet. If you cannot find your target DM program, please let us know via \"Report Bug / Suggestion\".",
+    dmDataNotice: "Some double major programs are not added yet. You can report missing ones via Feedback.",
     dmSelectLabel: "Second Major Program:",
     dmSelectPlaceholder: "-- Select Double Major Program --",
     dmNoSelectionOption: "-- Select Double Major Program --",
@@ -608,16 +627,16 @@ const translations = {
     shareExportSectionTitle: "📤 Export & Share",
     shareImportSectionTitle: "📥 Import",
     sharePngBtn: "Download as Image (PNG)",
-    sharePngDesc: "Download your semesters and course plan as a clean, high-resolution summary image.",
+    sharePngDesc: "Download your plan as a PNG image.",
     shareLinkBtn: "Copy Shareable Plan Link",
     shareLinkDesc: "Friends can preview your plan without affecting their own data",
     shareJsonExportBtn: "Download Backup (JSON)",
     shareJsonExportDesc: "Save your full course plan and grades as a JSON backup file.",
     shareTranscriptBtn: "Import BOUN / e-Devlet Transcript (PDF / Text)",
-    shareTranscriptDesc: "Upload your transcript PDF or paste text to auto-import your courses.",
+    shareTranscriptDesc: "Upload a PDF or paste transcript text.",
     shareJsonImportBtn: "Upload Backup File (JSON)",
     shareJsonImportDesc: "Restore a previously downloaded JSON plan backup.",
-    mobileCatalogTitle: "⊞ App Catalog",
+    mobileCatalogTitle: "⊞ Menu",
     catSecAcademic: "Academic Programs",
     catSecSmart: "Smart Tools",
     catSecData: "Data & Sharing",
@@ -661,8 +680,8 @@ const translations = {
     welcomeFeat4Desc: "Sync across all your devices with a single access key — no account or email needed.",
     welcomeStorageNote: "Your data is stored in this browser by default. Use \"Sync Data\" in the top bar to avoid losing your plan.",
     cloudSyncModalTitle: "Cloud Sync",
-    cloudSyncInfo1Html: "No email or account required. Use your browser's strong password suggestion to create an access key; when saved to your password manager, you can easily access your plan from other devices.",
-    cloudSyncInfo2Html: "Your key is encrypted one-way to match your data. If you lose your key, your plan cannot be recovered.",
+    cloudSyncInfo1Html: "No account required. Save your plan with a browser-suggested or custom key and open it on any device.",
+    cloudSyncInfo2Html: "If you lose your key, you cannot recover your data.",
     cloudSyncKeyLabel: "Access Key",
     cloudSyncKeyPlaceholder: "Create or enter access key",
     cloudSyncSaveBtn: "Save to Cloud",
@@ -676,6 +695,7 @@ const translations = {
     cloudSyncHeaderBtn: "Sync Data",
     cloudSyncHeaderSynced: "✓ Synced",
     cloudSyncHeaderSyncing: "Syncing...",
+    cloudSyncHeaderError: "⚠️ Sync Error",
     cloudSyncMobileSub: "Cloud sync",
     cloudSyncMobileSubActive: "Cloud sync active",
     cloudSyncReminderToast: "Your data is stored only in this browser. Sync it to avoid losing your plan.",
@@ -686,6 +706,8 @@ const translations = {
     cloudSyncConfirmOverwrite: "You have existing courses saved in this browser. Overwrite local data with the plan from the cloud?",
     cloudSyncInvalidData: "The data format received from the cloud is invalid.",
     cloudSyncErrorPrefix: "Sync error: ",
+    storageQuotaError: "Browser storage is full. Your changes may not be saved; please clear unused plans or data.",
+    storageWriteError: "Could not write to browser storage. Your changes may not be saved.",
     welcomeStartBtn: "Get Started",
     deptOnboardingTitle: "🎓 Select Your Department",
     deptOnboardingSubtitle: "Choose your major department before starting. You can change it anytime from the top bar.",
@@ -710,11 +732,12 @@ const translations = {
     sandboxDeptDisabledTooltip: "Department cannot be changed in Preview mode.",
     transcriptBtn: "📥 Import Transcript",
     transcriptBtnTitle: "Import your transcript copied from e-Devlet or BUIS automatically",
-    transcriptModalTitle: "📥 BOUN / e-Devlet Transcript Auto Importer",
+    transcriptModalTitle: "📥 Import Transcript",
     transcriptGuide: "📌 Upload your <strong>e-Devlet</strong> (YÖKSİS Transcript) or <strong>BUIS</strong> transcript PDF, or copy the whole page text with <code>Ctrl+A</code> and <code>Ctrl+C</code> and paste below.",
     transcriptUploadTitle: "Upload PDF Transcript File",
     transcriptUploadSubtitle: "or drag and drop file here (e-Devlet / BUIS PDF)",
     transcriptUploadBtnText: "Choose File",
+    transcriptPrivacyNote: "🔒 Your PDF file is never uploaded or stored on any server; it is processed locally in your browser.",
     transcriptDividerText: "OR PASTE AS TEXT",
     transcriptReadingPdf: "📄 Reading and parsing PDF file...",
     transcriptPdfError: "Failed to read PDF file. Please upload a valid transcript PDF or copy-paste text.",
@@ -723,7 +746,7 @@ const translations = {
     transcriptPreviewBtn: "🔍 Preview & Parse",
     transcriptApplyBtn: "✅ Apply Selected to Plan",
     transcriptNoCoursesFound: "No courses detected in transcript text. Please make sure you copied from e-Devlet or BUIS transcript page.",
-    transcriptSummary: (termsCount, coursesCount) => `🎯 ${termsCount} Terms, ${coursesCount} Courses Successfully Parsed`,
+    transcriptSummary: (termsCount, coursesCount) => `${termsCount} terms, ${coursesCount} courses found`,
     transcriptMatchedCurriculum: "Curriculum",
     transcriptMatchedElective: "Elective Slot",
     transcriptCustomCourse: "Add as New Elective Course",
@@ -735,6 +758,8 @@ const translations = {
     transcriptShiftUp: "Shift +1 Term ▶",
     transcriptGroupShiftDown: "⬅️ -1 Term",
     transcriptGroupShiftUp: "+1 Term ➡️",
+    transcriptGroupShiftDownTitle: "Shift -1 Term",
+    transcriptGroupShiftUpTitle: "Shift +1 Term",
     transcriptTotalCredits: (crd) => `Total: ${crd} Cr`,
     transcriptTargetTerm: "Target",
     transcriptColCourse: "Course",
@@ -743,8 +768,11 @@ const translations = {
     transcriptColGrade: "Grade",
     transcriptColStatus: "Passed",
     transcriptColAction: "Remove",
+    transcriptRestoreAction: "Restore",
     transcriptGradeNone: "-- (No Grade)",
     transcriptNewElectiveOpt: "➕ Add as New Elective Course",
+    transcriptOptgroupCurriculum: "Curriculum Courses",
+    transcriptOptgroupElectives: "Elective Slots",
     erasmusBtn: "Erasmus",
     erasmusActive: "Erasmus",
     erasmusTag: "🇪🇺 Erasmus / Exchange",
@@ -752,7 +780,7 @@ const translations = {
     erasmusInactiveTitle: "Mark as Erasmus/Exchange semester (Grades count as EX, GPA unaffected)",
     prereqTreeBtn: "🕸️ Prereq Tree",
     prereqTreeBtnTitle: "View the prerequisite graph and unlock chains for all courses",
-    prereqTreeModalTitle: "🕸️ Interactive Prerequisite Tree",
+    prereqTreeModalTitle: "🕸️ Prerequisite Tree",
     ptLegPassed: "Passed",
     ptLegPlanned: "Planned",
     ptLegPending: "Pending",
@@ -769,7 +797,7 @@ const translations = {
     undoAutoFillBtn: "↩️ Undo Fill",
     undoAutoFillBtnTitle: "Undo the last auto-fill operation",
     autoFillModalTitle: "⚡ Auto-Fill Remaining Courses",
-    autoFillDesc: "Your passed and already planned courses stay untouched; only remaining courses in the left pool are scheduled into future terms respecting prerequisites and term parity.",
+    autoFillDesc: "Placed courses stay unchanged; remaining courses are distributed into empty terms by prerequisite order.",
     autoFillSummerLabel: "☀️ Place courses in Summer terms (1.3, 2.3, 3.3...) (Priority: TK, AE & electives)",
     summerMaxCreditsLabel: "Summer Max Credits:",
     summerMaxCoursesLabel: "Summer Max Courses:",
@@ -838,6 +866,12 @@ function t(key) {
   return translations[currentLang][key] ?? translations.tr[key] ?? key;
 }
 
+function formatCourseCount(count) {
+  const num = Number(count) || 0;
+  const unit = (currentLang === 'en' && num === 1) ? t('courseUnitSingular') : t('courseUnit');
+  return `${num} ${unit}`;
+}
+
 function formatSemLabel(semId) {
   const displaySem = currentLang === 'en'
     ? String(semId).replace('(Yaz)', `(${t('summerLabel')})`)
@@ -851,6 +885,8 @@ function translatePrereq(prereqStr) {
     .replace(/Önkoşul:/g, 'Prerequisite:')
     .replace(/Eş koşul:/g, 'Corequisite:')
     .replace(/Hoca Onayı/g, 'Instructor Consent')
+    .replace(/2\. Sınıf Şartı/g, 'Sophomore Standing')
+    .replace(/3\. Sınıf Şartı/g, 'Junior Standing')
     .replace(/Son Sınıf Şartı/g, 'Senior Standing')
     .replace(/İngilizce Yeterlilik \(BUEPT\)/g, 'English Proficiency (BUEPT)')
     .replace(/ veya /g, ' or ')
@@ -859,6 +895,7 @@ function translatePrereq(prereqStr) {
 
 function applyStaticTranslations() {
   document.documentElement.lang = currentLang;
+  document.title = t('pageTitle');
 
   const setText = (id, text) => {
     const el = document.getElementById(id);
@@ -872,8 +909,9 @@ function applyStaticTranslations() {
   setText('appSubtitle', t('appSubtitle'));
   setText('deptLabel', t('deptLabel'));
   const isEn = currentLang === 'en';
+  setText('labelGpa', isEn ? 'GPA' : 'GNO');
   setText('desktopToolsBtnLabel', isEn ? 'Tools' : 'Araçlar');
-  setText('desktopToolsModalTitle', isEn ? '🎛️ Tools & Actions Catalog' : '🎛️ Araçlar & İşlemler Kataloğu');
+  setText('desktopToolsModalTitle', isEn ? '🎛️ Tools' : '🎛️ Araçlar');
   setText('dtSecAnalysis', isEn ? '📊 Academic Analysis & Planning' : '📊 Akademik Analiz & Planlama');
   setText('dtSecData', isEn ? '📥 Data & Sharing' : '📥 Veri & Paylaşım');
   setText('dtSecManage', isEn ? '⚙️ Management & Support' : '⚙️ Yönetim & Destek');
@@ -893,8 +931,6 @@ function applyStaticTranslations() {
   setText('dtLinkDesc', isEn ? 'Copy your 4-year plan as a single shareable link' : '4 yıllık planını tek linkle kopyala');
   setText('dtShareLabel', isEn ? 'JSON Backup / Import' : 'JSON Yedekle / Yükle');
   setText('dtShareDesc', isEn ? 'Export or restore your full plan as a JSON file' : 'Tüm planını JSON dosyası olarak dışa aktar veya geri yükle');
-  setText('dtCloudSyncLabel', isEn ? 'Sync / Save Data' : 'Verileri Eşitle / Kaydet');
-  setText('dtCloudSyncDesc', isEn ? 'Save your plan to the cloud or load from another device with an access key' : 'Giriş anahtarı ile planını buluta kaydet veya başka cihazdan getir');
   setText('dtGuideLabel', isEn ? 'Guide' : 'Rehber');
   setText('dtGuideDesc', isEn ? 'View quick start guide and tips' : 'Uygulama rehberi ve hızlı başlangıç ipuçları');
   setText('dtFeedbackLabel', isEn ? 'Report / Feedback' : 'Hata / Öneri');
@@ -1001,7 +1037,7 @@ function applyStaticTranslations() {
   setText('shareJsonImportBtn', t('shareJsonImportBtn'));
   setText('shareJsonImportDesc', t('shareJsonImportDesc'));
   setText('shareCloudSyncTitle', isEn ? 'Sync / Save Data (Cloud)' : 'Verileri Eşitle / Kaydet (Bulut)');
-  setText('shareCloudSyncDesc', isEn ? 'Store your plan in the cloud or load it on another device using an access key — no account needed.' : 'Üyelik gerekmeden giriş anahtarı ile planını bulutta sakla veya başka cihazdan yükle.');
+  setText('shareCloudSyncDesc', isEn ? 'Sync your plan across devices with an access key.' : 'Erişim anahtarıyla planını başka cihazlara taşı.');
   setText('shareCancelBtn', t('shareCancelBtn'));
 
   setText('mobileCatalogTitle', t('mobileCatalogTitle'));
@@ -1011,6 +1047,10 @@ function applyStaticTranslations() {
   setText('catSecSystem', t('catSecSystem'));
   setText('catMinorTitle', t('catMinorTitle'));
   setText('catDmTitle', t('catDmTitle'));
+  setText('catDiscoveryTitle', isEn ? 'Closest DM / Minor' : 'En Yakın ÇAP / Yandal');
+  setText('catDiscoverySub', isEn ? 'Discover by your courses' : 'Derslerine göre keşfet');
+  setText('catWhatIfTitle', isEn ? 'Target GPA & Repeat' : 'Hedef GNO & Repeat');
+  setText('catWhatIfSub', isEn ? 'What-If simulator' : 'What-If simülatörü');
   setText('catPrereqTitle', t('catPrereqTitle'));
   setText('catPrereqSub', t('catPrereqSub'));
   setText('catAutoFillSub', t('catAutoFillSub'));
@@ -1087,8 +1127,9 @@ function applyStaticTranslations() {
   setText('ptLegPrereq', t('ptLegPrereq'));
   setText('ptLegUnlock', t('ptLegUnlock'));
   if (!prereqTreeSelectedNodeId) {
-    setText('prereqTreeInfoBar', t('ptInfoDefault'));
+    setText('prereqTreeInfoText', t('ptInfoDefault'));
   }
+  setText('prereqTreeScrollHint', isEn ? '← → Scroll' : '← → Kaydır');
   setText('autoFillModalTitle', t('autoFillModalTitle'));
   setText('autoFillDesc', t('autoFillDesc'));
   setText('autoFillSummerLabel', t('autoFillSummerLabel'));
@@ -1108,6 +1149,7 @@ function applyStaticTranslations() {
   setText('transcriptUploadTitle', t('transcriptUploadTitle'));
   setText('transcriptUploadSubtitle', t('transcriptUploadSubtitle'));
   setText('transcriptUploadBtnText', t('transcriptUploadBtnText'));
+  setText('transcriptPrivacyNote', t('transcriptPrivacyNote'));
   setText('transcriptDividerText', t('transcriptDividerText'));
   setText('transcriptInputLabel', t('transcriptInputLabel'));
   setAttr('transcriptInput', 'placeholder', t('transcriptInputPlaceholder'));
@@ -1172,9 +1214,21 @@ document.addEventListener('DOMContentLoaded', () => {
   updateThemeToggleButtons();
 });
 
+function notifyStorageError(err) {
+  console.error('localStorage write error:', err);
+  if (typeof showToast === 'function') {
+    const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+    showToast(isQuota ? t('storageQuotaError') : t('storageWriteError'), 'warning', 4200);
+  }
+}
+
 function toggleLanguage() {
   currentLang = currentLang === 'tr' ? 'en' : 'tr';
-  localStorage.setItem('boun_lang', currentLang);
+  try {
+    localStorage.setItem('boun_lang', currentLang);
+  } catch (err) {
+    notifyStorageError(err);
+  }
   applyStaticTranslations();
   populateDepartmentSelect();
   populateMinorModalOptions();
@@ -1497,7 +1551,11 @@ function initScenariosState() {
         }
       }
     };
-    localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(stored));
+    try {
+      localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(stored));
+    } catch (err) {
+      notifyStorageError(err);
+    }
   } else {
     if (!stored.plans.plan_1) {
       stored.plans.plan_1 = {
@@ -2311,17 +2369,21 @@ function saveGlobalState() {
     // RAM tabanlı Sandbox modu: Asla localStorage'a yazma!
     return;
   }
-  if (scenariosState && scenariosState.plans && scenariosState.activeId) {
-    const existing = scenariosState.plans[scenariosState.activeId] || { id: scenariosState.activeId };
-    scenariosState.plans[scenariosState.activeId] = {
-      ...existing,
-      currentDept,
-      globalState: JSON.parse(JSON.stringify(globalState || {}))
-    };
-    localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenariosState));
+  try {
+    if (scenariosState && scenariosState.plans && scenariosState.activeId) {
+      const existing = scenariosState.plans[scenariosState.activeId] || { id: scenariosState.activeId };
+      scenariosState.plans[scenariosState.activeId] = {
+        ...existing,
+        currentDept,
+        globalState: JSON.parse(JSON.stringify(globalState || {}))
+      };
+      localStorage.setItem(SCENARIOS_STORAGE_KEY, JSON.stringify(scenariosState));
+    }
+    localStorage.setItem('boun_multi_dept_gpa_state', JSON.stringify(globalState));
+    localStorage.setItem('boun_active_dept', currentDept);
+  } catch (err) {
+    notifyStorageError(err);
   }
-  localStorage.setItem('boun_multi_dept_gpa_state', JSON.stringify(globalState));
-  localStorage.setItem('boun_active_dept', currentDept);
   if (typeof handlePostStateSaveSync === 'function') {
     handlePostStateSaveSync();
   }
@@ -2411,7 +2473,9 @@ function renderPlansModal() {
     if (!plan) return '';
     const isActive = scenariosState.activeId === id;
     const canDelete = !plan.isBase && order.length > 1;
-    const deptTitle = (departmentsData && departmentsData[plan.currentDept]?.name) || plan.currentDept || '';
+    const deptTitle = (departmentsData && departmentsData[plan.currentDept])
+      ? getLocalizedDeptName(plan.currentDept)
+      : (plan.currentDept || '');
     const desc = getPlanDisplayDesc(plan);
 
     return `
@@ -2775,15 +2839,15 @@ function calculateAverages() {
     const stat = semesterStats[s];
     if (crdBadge && stat) {
       if (stat.scheduledCredits >= 22) {
-        crdBadge.innerText = `⚠️ ${stat.scheduledCredits} Cr`;
+        crdBadge.innerText = `⚠️ ${stat.scheduledCredits} ${t('creditUnit')}`;
         crdBadge.className = 'sem-crd-badge has-courses high-credit-warn';
         crdBadge.title = t('highCreditWarningTooltip');
       } else if (stat.scheduledCredits > 0) {
-        crdBadge.innerText = `${stat.scheduledCredits} Cr`;
+        crdBadge.innerText = `${stat.scheduledCredits} ${t('creditUnit')}`;
         crdBadge.className = 'sem-crd-badge has-courses';
         crdBadge.title = '';
       } else {
-        crdBadge.innerText = `0 Cr`;
+        crdBadge.innerText = `0 ${t('creditUnit')}`;
         crdBadge.className = 'sem-crd-badge';
         crdBadge.title = '';
       }
@@ -2879,9 +2943,9 @@ function calculateAverages() {
     gpaWarnEl.title = t('gpaWarningTooltip');
   }
 
-  document.getElementById('selected-courses-count').innerText = `${selectedCourseIds.size} ${t('courseUnit')}`;
-  document.getElementById('selected-credits').innerText = `${selectedCreditsTotal} Cr`;
-  document.getElementById('completed-credits').innerText = `${completedCreditsTotal} Cr (${passedCourseIds.size} ${t('courseUnit')})`;
+  document.getElementById('selected-courses-count').innerText = formatCourseCount(selectedCourseIds.size);
+  document.getElementById('selected-credits').innerText = `${selectedCreditsTotal} ${t('creditUnit')}`;
+  document.getElementById('completed-credits').innerText = `${completedCreditsTotal} ${t('creditUnit')} (${formatCourseCount(passedCourseIds.size)})`;
   updateAutoFillButtonLabel();
   updateUndoAutoFillButtonState();
 
@@ -2893,7 +2957,7 @@ function calculateAverages() {
   } else {
     totalRequiredCredits = allRequiredCourses.reduce((sum, c) => sum + (Number(c.crd) || 0), 0);
   }
-  document.getElementById('total-credits').innerText = `${totalRequiredCredits} Cr`;
+  document.getElementById('total-credits').innerText = `${totalRequiredCredits} ${t('creditUnit')}`;
 
   const passedRequiredCount = allRequiredCourses.filter(c => {
     if (passedCourseIds.has(c.id)) return true;
@@ -3056,7 +3120,7 @@ function updateSidebarPool() {
 
   const poolTitleEl = document.getElementById('sidebarPoolTitle');
   if (poolTitleEl) {
-    poolTitleEl.innerText = `${t('coursePool')} (${allRequiredCourses.length} ${t('courseUnit')})`;
+    poolTitleEl.innerText = `${t('coursePool')} (${formatCourseCount(allRequiredCourses.length)})`;
   }
 
   const pool = document.getElementById('course-pool');
@@ -3097,7 +3161,7 @@ function updateSidebarPool() {
     const customGroupTitle = currentLang === 'en' ? '✨ Custom / Extra Courses' : '✨ Özel / Ekstra Dersler';
     customHeader.innerHTML = `
       <span>${escapeHTML(customGroupTitle)}</span>
-      <span>${filteredCustomCourses.length} ${escapeHTML(t('courseUnit'))}</span>
+      <span>${escapeHTML(formatCourseCount(filteredCustomCourses.length))}</span>
     `;
     customGroup.appendChild(customHeader);
 
@@ -3233,7 +3297,7 @@ function updateSidebarPool() {
     groupHeader.className = 'pool-sem-header';
     groupHeader.innerHTML = `
       <span>${escapeHTML(semesterLabels[semKey] || formatSemLabel(semKey))}</span>
-      <span>${groupCourses.length} ${escapeHTML(t('courseUnit'))}</span>
+      <span>${escapeHTML(formatCourseCount(groupCourses.length))}</span>
     `;
     groupContainer.appendChild(groupHeader);
 
@@ -3351,7 +3415,7 @@ function updateSidebarPool() {
             ${isMinor ? `<span class="minor-badge">${escapeHTML(t('minorBadge'))}</span>` : ''}
             ${isDm ? `<span class="dm-badge">${escapeHTML(t('dmBadge'))}</span>` : ''}
           </div>
-          <span class="course-credits">${course.crd} Cr</span>
+          <span class="course-credits">${course.crd} ${escapeHTML(t('creditUnit'))}</span>
         </div>
         ${course.isCustom ? `
       <div class="custom-course-edit-row" style="margin-top:4px;">
@@ -3372,7 +3436,7 @@ function updateSidebarPool() {
                  max="30"
                  value="${course.crd}"
                  oninput="updateCustomCourseField('${escapeHTML(course.id)}', 'crd', this.value)">
-          <span>Cr</span>
+          <span>${escapeHTML(t('creditUnit'))}</span>
         </label>
       </div>
       <div class="custom-course-edit-row">
@@ -3548,7 +3612,7 @@ function initUI() {
             <button type="button" class="sem-erasmus-btn ${isErasmus ? 'active' : ''}" onclick="toggleErasmusSemester('${escapeHTML(semId)}')" title="${escapeHTML(isErasmus ? t('erasmusActiveTitle') : t('erasmusInactiveTitle'))}">
               🇪🇺 ${escapeHTML(isErasmus ? t('erasmusActive') : t('erasmusBtn'))}
             </button>
-            <span id="crd-${safeSemId}" class="sem-crd-badge">0 Cr</span>
+            <span id="crd-${safeSemId}" class="sem-crd-badge">0 ${escapeHTML(t('creditUnit'))}</span>
             <span id="spa-${safeSemId}" class="spa-badge">SPA: -</span>
           </div>
         </div>
@@ -3653,7 +3717,7 @@ function createSemesterCourseCard(inst, course) {
             </select>
           </div>
         ` : ''}
-        <span class="course-credits">${course.crd} Cr</span>
+        <span class="course-credits">${course.crd} ${escapeHTML(t('creditUnit'))}</span>
         ${!isPassed ? `
           <button class="delete-btn" onclick="removeInstance('${inst.instanceId}')" title="${escapeHTML(isMinor ? t('removeMinorCourseTitle') : (isDm ? t('removeDmCourseTitle') : t('removeFromTermTitle')))}">✕</button>
         ` : ''}
@@ -4086,6 +4150,18 @@ function handleInstanceInput(instanceId, text) {
 
 function removeInstance(instanceId) {
   const state = getDeptState(currentDept);
+  const removedIdx = state.instances.findIndex(i => i.instanceId === instanceId);
+  if (removedIdx === -1) return;
+  const removedInst = state.instances[removedIdx];
+  const snapshot = JSON.parse(JSON.stringify(removedInst));
+  const deptAtRemoval = currentDept;
+  const course = findCourseById(removedInst.splitSlotCourseId || removedInst.courseId);
+  const courseCode = (removedInst.catalogCourse && removedInst.catalogCourse.code)
+    || (removedInst.customCourse && removedInst.customCourse.code)
+    || (removedInst.customText && removedInst.customText.trim())
+    || (course && course.code)
+    || '';
+
   state.instances = state.instances.filter(i => i.instanceId !== instanceId);
   saveGlobalState();
 
@@ -4094,6 +4170,23 @@ function removeInstance(instanceId) {
 
   refreshRepeatBadges();
   updateSidebarPool();
+
+  if (courseCode && typeof showToast === 'function') {
+    showToast(t('courseRemovedToast')(courseCode), 'info', 5000, {
+      action: {
+        label: t('undoAction'),
+        onClick: () => {
+          const targetState = getDeptState(deptAtRemoval);
+          if (!targetState.instances.some(i => i.instanceId === snapshot.instanceId)) {
+            const insertAt = Math.min(removedIdx, targetState.instances.length);
+            targetState.instances.splice(insertAt, 0, snapshot);
+            saveGlobalState();
+            initUI();
+          }
+        }
+      }
+    });
+  }
 }
 
 async function resetCurrentDept() {
@@ -4303,17 +4396,22 @@ function fallbackCopyText(text) {
   document.body.appendChild(textArea);
   textArea.focus();
   textArea.select();
+  let copied = false;
   try {
-    document.execCommand('copy');
-    showToast(t('shareLinkCopied'), 'success');
+    copied = document.execCommand('copy');
+    if (copied) {
+      showToast(t('shareLinkCopied'), 'success');
+    } else {
+      showToast(currentLang === 'en' ? 'Could not copy link automatically. Please check browser permissions or try again.' : 'Bağlantı otomatik kopyalanamadı. Lütfen tarayıcı izinlerini kontrol edin veya tekrar deneyin.', 'warning', 3600);
+    }
   } catch (err) {
-    showToast(currentLang === 'en' ? 'Could not copy link automatically. Please copy from the share box.' : 'Bağlantı otomatik kopyalanamadı, lütfen paylaşım kutusundan kopyalayın.', 'warning', 3600);
+    showToast(currentLang === 'en' ? 'Could not copy link automatically. Please check browser permissions or try again.' : 'Bağlantı otomatik kopyalanamadı. Lütfen tarayıcı izinlerini kontrol edin veya tekrar deneyin.', 'warning', 3600);
   }
   document.body.removeChild(textArea);
+  return copied;
 }
 
 function copyShareLink() {
-  closeShareModal();
   try {
     const state = getDeptState(currentDept);
     const payload = {
@@ -4335,16 +4433,21 @@ function copyShareLink() {
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(() => {
+        closeShareModal();
         showToast(t('shareLinkCopied'));
       }).catch(() => {
-        fallbackCopyText(shareUrl);
+        if (fallbackCopyText(shareUrl)) {
+          closeShareModal();
+        }
       });
     } else {
-      fallbackCopyText(shareUrl);
+      if (fallbackCopyText(shareUrl)) {
+        closeShareModal();
+      }
     }
   } catch (err) {
     console.error("Link kopyalanırken hata:", err);
-    showToast("Hata: Link kopyalanamadı.");
+    showToast(currentLang === 'en' ? 'Error: Could not copy link.' : 'Hata: Link kopyalanamadı.', 'error');
   }
 }
 
@@ -4392,7 +4495,7 @@ function openPngExportModal() {
   setText('pngLayoutLabel', isEn ? 'Layout Orientation' : 'Yerleşim Yönü');
   setText('pngLayoutHorizBtn', isEn ? '↔️ Horizontal (Wide)' : '↔️ Yatay (Geniş)');
   setText('pngLayoutVertBtn', isEn ? '↕️ Vertical (Story)' : '↕️ Dikey (Story)');
-  setText('pngShowGradesLabel', isEn ? 'Show Letter Grades & GPA' : 'Harf Notları & GPA Bilgisini Göster');
+  setText('pngShowGradesLabel', isEn ? 'Show Letter Grades & GPA' : 'Harf Notları & GNO Bilgisini Göster');
   setText('pngExportCancelBtn', isEn ? 'Cancel' : 'Vazgeç');
   setText('pngExportConfirmBtn', isEn ? '📥 Download as PNG' : '📥 PNG Olarak İndir');
 
@@ -4431,9 +4534,9 @@ function createShareExportBoard(options = {}) {
   const gpaEl = document.getElementById('gpa-display');
   const gpa = gpaEl ? gpaEl.innerText.trim() : '0.00';
   const completedEl = document.getElementById('completed-credits');
-  const completedText = completedEl ? completedEl.innerText.trim() : '0 Cr';
+  const completedText = completedEl ? completedEl.innerText.trim() : `0 ${t('creditUnit')}`;
   const selectedEl = document.getElementById('selected-credits');
-  const selectedText = selectedEl ? selectedEl.innerText.trim() : '0 Cr';
+  const selectedText = selectedEl ? selectedEl.innerText.trim() : `0 ${t('creditUnit')}`;
 
   let minorBadgeHtml = '';
   if (state.selectedMinorId && minorsData && minorsData[state.selectedMinorId]) {
@@ -4540,7 +4643,7 @@ function createShareExportBoard(options = {}) {
             <div class="export-course-name">${escapeHTML(course.name || '')}</div>
           </div>
           <div class="export-course-right">
-            <span class="export-course-crd">${crd} Cr</span>
+            <span class="export-course-crd">${crd} ${escapeHTML(t('creditUnit'))}</span>
             ${gradeBadge}
           </div>
         </div>
@@ -4555,7 +4658,7 @@ function createShareExportBoard(options = {}) {
             ${isErasmus ? `<span class="erasmus-tag">🇪🇺 Erasmus</span>` : ''}
           </div>
           <div class="export-sem-badges">
-            <span class="export-crd-badge">${semStat.scheduledCredits} Cr</span>
+            <span class="export-crd-badge">${semStat.scheduledCredits} ${escapeHTML(t('creditUnit'))}</span>
             ${showGrades ? `<span class="export-spa-badge ${spaStr !== '-' ? 'active' : ''}">SPA: ${spaStr}</span>` : ''}
           </div>
         </div>
@@ -4579,7 +4682,7 @@ function createShareExportBoard(options = {}) {
       <div class="export-header-right">
         ${showGrades ? `
         <div class="export-stat-card gpa-card">
-          <div class="export-stat-label">GPA / GNO</div>
+          <div class="export-stat-label">${currentLang === 'en' ? 'GPA' : 'GNO'}</div>
           <div class="export-stat-val gpa">${gpa}</div>
         </div>` : ''}
         <div class="export-stat-card">
@@ -4596,7 +4699,7 @@ function createShareExportBoard(options = {}) {
       ${semsGridHtml}
     </div>
     <div class="export-board-footer">
-      <span>Boğaziçi Tracker • Ders & GPA Takip</span>
+      <span>${escapeHTML(currentLang === 'en' ? 'Boğaziçi Tracker • Course & GPA Tracker' : 'Boğaziçi Tracker • Ders & GNO Takip')}</span>
       <span>${new Date().toLocaleDateString()}</span>
     </div>
   `;
@@ -5392,7 +5495,7 @@ function renderTranscriptPreviewTable() {
       let matchOptionsHtml = `<option value="__NEW_ELECTIVE__" ${row.matchedCourseId === '__NEW_ELECTIVE__' ? 'selected' : ''}>${escapeHTML(t('transcriptNewElectiveOpt'))}</option>`;
 
       if (regularCourses.length > 0) {
-        matchOptionsHtml += `<optgroup label="── Müfredat Dersleri ──">`;
+        matchOptionsHtml += `<optgroup label="── ${escapeHTML(t('transcriptOptgroupCurriculum'))} ──">`;
         regularCourses.forEach(c => {
           const isSel = (c.id === row.matchedCourseId);
           matchOptionsHtml += `<option value="${escapeHTML(c.id)}" ${isSel ? 'selected' : ''}>${escapeHTML(c.code)} - ${escapeHTML(c.name)}</option>`;
@@ -5401,7 +5504,7 @@ function renderTranscriptPreviewTable() {
       }
 
       if (electiveSlots.length > 0) {
-        matchOptionsHtml += `<optgroup label="── Seçmeli Slotları ──">`;
+        matchOptionsHtml += `<optgroup label="── ${escapeHTML(t('transcriptOptgroupElectives'))} ──">`;
         electiveSlots.forEach(c => {
           const isSel = (c.id === row.matchedCourseId);
           matchOptionsHtml += `<option value="${escapeHTML(c.id)}" ${isSel ? 'selected' : ''}>⚡ ${escapeHTML(c.code)} (${formatSemLabel(c.sem)})</option>`;
@@ -5422,7 +5525,7 @@ function renderTranscriptPreviewTable() {
           <td>
             <span class="tr-course-badge">${escapeHTML(row.code)}</span>
             <span class="tr-course-title-sub" title="${escapeHTML(row.title || '')}">${escapeHTML(row.title || row.code)}</span>
-            <span style="font-size:0.72rem;color:#64748b;font-weight:600;">${row.credit} Cr</span>
+            <span style="font-size:0.72rem;color:#64748b;font-weight:600;">${row.credit} ${escapeHTML(t('creditUnit'))}</span>
           </td>
           <td>
             <select class="tr-select tr-sem-select" onchange="handleTranscriptRowFieldChange('${row.id}', 'termKey', this.value)" ${row.ignored ? 'disabled' : ''}>
@@ -5445,15 +5548,13 @@ function renderTranscriptPreviewTable() {
             </label>
           </td>
           <td style="text-align: center;">
-            <button type="button" class="tr-del-btn" onclick="toggleTranscriptRowIgnored('${row.id}')" title="${row.ignored ? 'Geri Al' : t('transcriptColAction')}">
+            <button type="button" class="tr-del-btn" onclick="toggleTranscriptRowIgnored('${row.id}')" title="${escapeHTML(row.ignored ? t('transcriptRestoreAction') : t('transcriptColAction'))}">
               ${row.ignored ? '↩️' : '✕'}
             </button>
           </td>
         </tr>
       `;
     }).join('');
-
-    const safeRawKey = escapeHTML(rawKey).replace(/'/g, "\\'");
 
     return `
       <div class="transcript-term-card">
@@ -5464,13 +5565,13 @@ function renderTranscriptPreviewTable() {
           </div>
           <div class="transcript-term-controls">
             <span style="font-size:0.75rem;font-weight:700;color:#475569;">${escapeHTML(t('transcriptTargetTerm'))}:</span>
-            <select class="tr-group-sem-select" onchange="handleTranscriptGroupTermChange('${safeRawKey}', this.value)">
+            <select class="tr-group-sem-select" data-term-raw="${escapeHTML(rawKey)}">
               ${groupSemSelectOptions}
             </select>
-            <button type="button" class="tr-group-shift-btn" onclick="shiftTranscriptGroupTerms('${safeRawKey}', -1)" title="-1 Dönem Kaydır">
+            <button type="button" class="tr-group-shift-btn" data-term-raw="${escapeHTML(rawKey)}" data-shift="-1" title="${escapeHTML(t('transcriptGroupShiftDownTitle'))}">
               ${escapeHTML(t('transcriptGroupShiftDown'))}
             </button>
-            <button type="button" class="tr-group-shift-btn" onclick="shiftTranscriptGroupTerms('${safeRawKey}', 1)" title="+1 Dönem Kaydır">
+            <button type="button" class="tr-group-shift-btn" data-term-raw="${escapeHTML(rawKey)}" data-shift="1" title="${escapeHTML(t('transcriptGroupShiftUpTitle'))}">
               ${escapeHTML(t('transcriptGroupShiftUp'))}
             </button>
           </div>
@@ -5502,6 +5603,21 @@ function renderTranscriptPreviewTable() {
       ${groupsHtml}
     </div>
   `;
+  if (!previewArea.dataset.groupListenersAttached) {
+    previewArea.dataset.groupListenersAttached = 'true';
+    previewArea.addEventListener('change', (e) => {
+      const sel = e.target.closest('.tr-group-sem-select');
+      if (sel && sel.dataset.termRaw !== undefined) {
+        handleTranscriptGroupTermChange(sel.dataset.termRaw, sel.value);
+      }
+    });
+    previewArea.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tr-group-shift-btn');
+      if (btn && btn.dataset.termRaw !== undefined) {
+        shiftTranscriptGroupTerms(btn.dataset.termRaw, Number(btn.dataset.shift));
+      }
+    });
+  }
   previewArea.style.display = 'flex';
   if (applyBtn) applyBtn.disabled = (activeCount === 0);
 }
@@ -5909,14 +6025,14 @@ function handleMinorSelectChange(minorKey) {
   const req = minor.requirements || {};
   let reqHtml = '';
   if (req.totalCourses) reqHtml += `<span>📚 ${escapeHTML(t('minorTotalCourses'))} <strong>${req.totalCourses}</strong></span>`;
-  if (req.totalCredits) reqHtml += `<span>🎯 ${escapeHTML(t('minorCredits'))} <strong>${req.totalCredits} Cr</strong></span>`;
+  if (req.totalCredits) reqHtml += `<span>🎯 ${escapeHTML(t('minorCredits'))} <strong>${req.totalCredits} ${escapeHTML(t('creditUnit'))}</strong></span>`;
   if (req.gpa) reqHtml += `<span>⭐ ${escapeHTML(t('minorAppGpa'))} <strong>${req.gpa.toFixed(2)}</strong></span>`;
   if (req.applicationPrereq && req.applicationPrereq.length > 0) {
     reqHtml += `<span>📋 ${escapeHTML(t('minorPrereq'))} <strong>${escapeHTML(req.applicationPrereq.join(', '))}</strong></span>`;
   }
 
   const courseList = getMinorCourseList(minorKey);
-  const coursesPreview = courseList.map(c => `<code>${escapeHTML(c.code)}</code> (${c.crd} Cr)`).join(', ');
+  const coursesPreview = courseList.map(c => `<code>${escapeHTML(c.code)}</code> (${c.crd} ${escapeHTML(t('creditUnit'))})`).join(', ');
 
   previewBox.innerHTML = `
     <div class="minor-preview-title">${escapeHTML(getLocalizedMinorName(minorKey))}</div>
@@ -6038,7 +6154,7 @@ function applyDm(dmKey) {
   initUI();
 
   const dmCourses = getActiveDmCourseList();
-  showToast(t('toastDmApplied')(prog.name, dmCourses.length));
+  showToast(t('toastDmApplied')(getDmLocalizedName(prog), dmCourses.length));
 }
 
 function removeCurrentDm(shouldSave = true) {
@@ -6208,15 +6324,15 @@ function handleDmSelectChange(dmKey) {
     reqHtml += `<span>⭐ ${escapeHTML(t('dmMinGpa'))} <strong>${Number(req.gpa).toFixed(2)}</strong></span>`;
   }
   if (req.minExtraCredits !== undefined && req.minExtraCredits !== null) {
-    reqHtml += `<span>🎯 ${escapeHTML(t('dmExtraCredits'))} <strong>${req.minExtraCredits} Cr</strong></span>`;
+    reqHtml += `<span>🎯 ${escapeHTML(t('dmExtraCredits'))} <strong>${req.minExtraCredits} ${escapeHTML(t('creditUnit'))}</strong></span>`;
   }
   if (req.totalCredits !== undefined && req.totalCredits !== null) {
-    reqHtml += `<span>📚 ${escapeHTML(t('dmTotalCredits'))} <strong>${req.totalCredits} Cr</strong></span>`;
+    reqHtml += `<span>📚 ${escapeHTML(t('dmTotalCredits'))} <strong>${req.totalCredits} ${escapeHTML(t('creditUnit'))}</strong></span>`;
   }
 
   const dmCourses = getDmCourseList(dmKey);
   const coursesPreview = dmCourses.length > 0
-    ? dmCourses.map(c => `<code>${escapeHTML(c.code)}</code> (${c.crd} Cr)`).join(', ')
+    ? dmCourses.map(c => `<code>${escapeHTML(c.code)}</code> (${c.crd} ${escapeHTML(t('creditUnit'))})`).join(', ')
     : `<span style="color: #64748b; font-style: italic;">${escapeHTML(t('otherPrograms'))}</span>`;
 
   let notesHtml = '';
@@ -6254,7 +6370,7 @@ function handleDmSelectChange(dmKey) {
     <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">🏛️ ${escapeHTML(getDmLocalizedFaculty(prog))}</div>
     ${reqHtml ? `<div class="minor-preview-reqs">${reqHtml}</div>` : ''}
     <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text-color);">
-      <strong>${escapeHTML(t('minorSampleDist'))} (${dmCourses.length} ${escapeHTML(t('courseUnit'))})</strong><br>
+      <strong>${escapeHTML(t('minorSampleDist'))} (${escapeHTML(formatCourseCount(dmCourses.length))})</strong><br>
       <span style="font-size: 0.78rem; color: #475569;">${coursesPreview}</span>
     </div>
     ${notesHtml}
@@ -6399,6 +6515,9 @@ let cloudSyncBgTimer = null;
 let cloudSyncReminderTimer = null;
 let lastSyncReminderAt = 0;
 let isCloudSyncingInBg = false;
+let cloudSyncBgError = false;
+let cloudSyncBgAbortController = null;
+let cloudSyncBgSeq = 0;
 
 function getActiveCloudSyncKey() {
   try {
@@ -6414,6 +6533,7 @@ function setActiveCloudSyncKey(key) {
       localStorage.setItem(CLOUD_SYNC_KEY_STORAGE, key.trim());
     }
   } catch (e) {}
+  cloudSyncBgError = false;
   updateCloudSyncUIState();
 }
 
@@ -6422,7 +6542,12 @@ function clearActiveCloudSyncKey() {
     localStorage.removeItem(CLOUD_SYNC_KEY_STORAGE);
   } catch (e) {}
   clearTimeout(cloudSyncBgTimer);
+  if (cloudSyncBgAbortController) {
+    cloudSyncBgAbortController.abort();
+    cloudSyncBgAbortController = null;
+  }
   isCloudSyncingInBg = false;
+  cloudSyncBgError = false;
   updateCloudSyncUIState();
 }
 
@@ -6434,12 +6559,15 @@ function updateCloudSyncUIState() {
   const headerLabel = document.getElementById('headerCloudSyncLabel');
   if (headerBtn) {
     headerBtn.classList.toggle('is-syncing', isSynced && isCloudSyncingInBg);
-    headerBtn.classList.toggle('is-synced', isSynced && !isCloudSyncingInBg);
+    headerBtn.classList.toggle('is-synced', isSynced && !isCloudSyncingInBg && !cloudSyncBgError);
+    headerBtn.classList.toggle('is-sync-error', isSynced && !isCloudSyncingInBg && cloudSyncBgError);
     const dot = headerBtn.querySelector('.header-sync-dot');
     if (dot) dot.style.display = isSynced ? 'none' : 'inline';
     const labelText = !isSynced
       ? t('cloudSyncHeaderBtn')
-      : (isCloudSyncingInBg ? t('cloudSyncHeaderSyncing') : t('cloudSyncHeaderSynced'));
+      : (isCloudSyncingInBg
+        ? t('cloudSyncHeaderSyncing')
+        : (cloudSyncBgError ? t('cloudSyncHeaderError') : t('cloudSyncHeaderSynced')));
     if (headerLabel) headerLabel.textContent = labelText;
     headerBtn.title = labelText;
     headerBtn.setAttribute('aria-label', labelText);
@@ -6450,7 +6578,9 @@ function updateCloudSyncUIState() {
   if (catTitle) {
     catTitle.textContent = !isSynced
       ? t('cloudSyncHeaderBtn')
-      : (isCloudSyncingInBg ? t('cloudSyncHeaderSyncing') : t('cloudSyncHeaderSynced'));
+      : (isCloudSyncingInBg
+        ? t('cloudSyncHeaderSyncing')
+        : (cloudSyncBgError ? t('cloudSyncHeaderError') : t('cloudSyncHeaderSynced')));
   }
   if (catSub) {
     catSub.textContent = isSynced ? t('cloudSyncMobileSubActive') : t('cloudSyncMobileSub');
@@ -6489,22 +6619,58 @@ function scheduleBackgroundCloudSync() {
   cloudSyncBgTimer = setTimeout(async () => {
     const keyNow = getActiveCloudSyncKey();
     if (!keyNow || isSandboxMode) return;
+    if (cloudSyncBgAbortController) {
+      cloudSyncBgAbortController.abort();
+    }
+    const controller = new AbortController();
+    cloudSyncBgAbortController = controller;
+    const reqSeq = ++cloudSyncBgSeq;
+
     isCloudSyncingInBg = true;
+    cloudSyncBgError = false;
     updateCloudSyncUIState();
     try {
-      await fetch(SYNC_API_URL, {
+      const response = await fetch(SYNC_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           key: keyNow,
           data: buildCloudSyncPayload()
         })
       });
+      if (!response.ok) {
+        let errorMsg = `${t('serverError')} (${response.status})`;
+        try {
+          const errData = await response.json();
+          if (errData && (errData.error || errData.message)) {
+            errorMsg = errData.error || errData.message;
+          }
+        } catch (_) {}
+        throw new Error(errorMsg);
+      }
+      if (reqSeq === cloudSyncBgSeq) {
+        cloudSyncBgError = false;
+      }
     } catch (err) {
-      console.warn('Background cloud sync skipped:', err);
+      if (err && err.name === 'AbortError') {
+        return;
+      }
+      console.warn('Background cloud sync failed:', err);
+      if (reqSeq === cloudSyncBgSeq) {
+        cloudSyncBgError = true;
+        if (typeof showToast === 'function') {
+          showToast(`${t('cloudSyncErrorPrefix')}${err.message || t('tryAgain')}`, 'error', 3600);
+        }
+      }
     } finally {
-      isCloudSyncingInBg = false;
-      updateCloudSyncUIState();
+      if (reqSeq === cloudSyncBgSeq) {
+        if (cloudSyncBgAbortController === controller) {
+          cloudSyncBgAbortController = null;
+        }
+        isCloudSyncingInBg = false;
+        updateCloudSyncUIState();
+      }
     }
   }, SYNC_BG_DEBOUNCE_MS);
 }
@@ -6656,6 +6822,13 @@ function disconnectCloudSync() {
 }
 
 async function saveToCloudSync() {
+  clearTimeout(cloudSyncBgTimer);
+  if (cloudSyncBgAbortController) {
+    cloudSyncBgAbortController.abort();
+    cloudSyncBgAbortController = null;
+  }
+  isCloudSyncingInBg = false;
+
   if (isSandboxMode) {
     const msg = t('cloudSyncSandboxBlocked');
     setCloudSyncStatus(msg, 'warning');
@@ -6717,6 +6890,13 @@ async function saveToCloudSync() {
 }
 
 async function loadFromCloudSync() {
+  clearTimeout(cloudSyncBgTimer);
+  if (cloudSyncBgAbortController) {
+    cloudSyncBgAbortController.abort();
+    cloudSyncBgAbortController = null;
+  }
+  isCloudSyncingInBg = false;
+
   const keyInput = document.getElementById('cloudSyncKeyInput');
   const key = keyInput ? keyInput.value.trim() : '';
   if (!key) {
@@ -6778,13 +6958,17 @@ async function loadFromCloudSync() {
       }
     }
 
-    Object.keys(storageObj).forEach((k) => {
-      if (k === CLOUD_SYNC_KEY_STORAGE) return;
-      const val = storageObj[k];
-      if (val !== undefined && val !== null) {
-        localStorage.setItem(k, typeof val === 'string' ? val : JSON.stringify(val));
-      }
-    });
+    try {
+      Object.keys(storageObj).forEach((k) => {
+        if (k === CLOUD_SYNC_KEY_STORAGE) return;
+        const val = storageObj[k];
+        if (val !== undefined && val !== null) {
+          localStorage.setItem(k, typeof val === 'string' ? val : JSON.stringify(val));
+        }
+      });
+    } catch (storageErr) {
+      notifyStorageError(storageErr);
+    }
 
     setActiveCloudSyncKey(key);
 
@@ -6804,12 +6988,14 @@ async function loadFromCloudSync() {
     }
     isDashPinned = localStorage.getItem('boun_pin_dash_card') === 'true';
 
-    if (typeof applyTheme === 'function') {
-      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+    const restoredTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+    if (restoredTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
     }
-    if (typeof applyLanguage === 'function') {
-      applyLanguage();
-    }
+    updateThemeToggleButtons(restoredTheme);
+    applyStaticTranslations();
     initUI();
     updateCloudSyncUIState();
 
@@ -6865,7 +7051,11 @@ function applyDashCardPosition() {
 
 function toggleDashPin() {
   isDashPinned = !isDashPinned;
-  localStorage.setItem('boun_pin_dash_card', isDashPinned ? 'true' : 'false');
+  try {
+    localStorage.setItem('boun_pin_dash_card', isDashPinned ? 'true' : 'false');
+  } catch (err) {
+    notifyStorageError(err);
+  }
   updatePinButtonUI();
   applyDashCardPosition();
 }
@@ -7430,6 +7620,20 @@ function getActiveCurriculumCourses() {
   return [...baseProgramCourses, ...minorCourses];
 }
 
+function updatePrereqTreeScrollHint() {
+  const wrap = document.getElementById('prereqTreeCanvasWrap');
+  const fade = document.getElementById('prereqTreeScrollFade');
+  const hint = document.getElementById('prereqTreeScrollHint');
+  if (!wrap) return;
+  const hasOverflow = wrap.scrollWidth > wrap.clientWidth + 4;
+  const canScrollRight = hasOverflow && (wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 4);
+  if (fade) fade.classList.toggle('is-hidden', !canScrollRight);
+  if (hint) {
+    hint.textContent = currentLang === 'en' ? '← → Scroll' : '← → Kaydır';
+    hint.classList.toggle('is-hidden', !hasOverflow);
+  }
+}
+
 function openPrereqTreeModal() {
   const modal = document.getElementById('prereqTreeModal');
   if (!modal) return;
@@ -7437,8 +7641,15 @@ function openPrereqTreeModal() {
   renderPrereqTree();
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  const wrap = document.getElementById('prereqTreeCanvasWrap');
+  if (wrap && !wrap.dataset.scrollHintAttached) {
+    wrap.dataset.scrollHintAttached = 'true';
+    wrap.addEventListener('scroll', updatePrereqTreeScrollHint, { passive: true });
+    window.addEventListener('resize', updatePrereqTreeScrollHint);
+  }
   requestAnimationFrame(() => {
     drawPrereqTreeArrows();
+    updatePrereqTreeScrollHint();
   });
 }
 
@@ -7656,7 +7867,8 @@ function renderPrereqTree() {
 
   if (infoBar) {
     infoBar.classList.remove('active-info');
-    infoBar.innerText = t('ptInfoDefault');
+    const infoText = document.getElementById('prereqTreeInfoText');
+    if (infoText) infoText.innerText = t('ptInfoDefault');
   }
 }
 
@@ -7796,7 +8008,8 @@ function highlightPrereqChain(nodeId) {
   const course = nodesById[nodeId];
   if (infoBar && course) {
     infoBar.classList.add('active-info');
-    infoBar.innerText = t('ptInfoLocked')(course.code, descendants.size, ancestors.size);
+    const infoText = document.getElementById('prereqTreeInfoText');
+    if (infoText) infoText.innerText = t('ptInfoLocked')(course.code, descendants.size, ancestors.size);
   }
 }
 
@@ -7816,7 +8029,8 @@ function clearPrereqHighlight() {
 
   if (infoBar) {
     infoBar.classList.remove('active-info');
-    infoBar.innerText = t('ptInfoDefault');
+    const infoText = document.getElementById('prereqTreeInfoText');
+    if (infoText) infoText.innerText = t('ptInfoDefault');
   }
 }
 
@@ -8614,6 +8828,9 @@ function updateWhatIfLocalizedLabels() {
   setText('whatIfTabTargetBtn', isEn ? '🎯 Reverse Target GPA' : '🎯 Tersine Hedef GNO');
   setText('whatIfTabRepeatBtn', isEn ? '🔄 Course Repeat' : '🔄 Ders Tekrarı (Repeat)');
   setText('whatIfTargetInputLabel', isEn ? 'Target Cumulative GPA:' : 'Hedeflediğin GNO:');
+  setText('whatIfPresetGradBtn', isEn ? '2.00 Graduation' : '2.00 Mezuniyet');
+  setText('whatIfPresetHonorBtn', isEn ? '3.00 Honor / DM' : '3.00 Onur / ÇAP');
+  setText('whatIfPresetHighHonorBtn', isEn ? '3.50 High Honor' : '3.50 Yüksek Onur');
   setText('whatIfResetBtn', isEn ? '↺ Reset' : '↺ Sıfırla');
   setText('whatIfCloseBtn', isEn ? 'Close' : 'Kapat');
 }
@@ -8661,7 +8878,7 @@ function renderWhatIfTargetResult() {
     </div>
     <div class="whatif-stat-box">
       <span class="whatif-stat-label">${isEn ? 'Remaining Planned' : 'Kalan Kredi'}</span>
-      <span class="whatif-stat-val">${remCredits} Cr (${effectiveRemainingCourses.length})</span>
+      <span class="whatif-stat-val">${remCredits} ${escapeHTML(t('creditUnit'))} (${effectiveRemainingCourses.length})</span>
     </div>
   `;
 
@@ -9187,7 +9404,7 @@ function updateCustomCourseField(courseId, field, value) {
 
   saveGlobalState();
   refreshAllPrereqWarnings();
-  updateDashboard();
+  calculateAverages();
 }
 
 function deleteCustomCourse(courseId, event) {
@@ -9212,9 +9429,17 @@ function openDesktopToolsModal() {
   modal.classList.add('open');
 }
 
-function closeDesktopToolsModal() {
+function closeDesktopToolsModal(immediate = false) {
   const modal = document.getElementById('desktopToolsModal');
-  if (modal) modal.classList.remove('open');
+  if (!modal) return;
+  if (immediate) {
+    modal.style.transition = 'none';
+    modal.classList.remove('open');
+    void modal.offsetWidth;
+    modal.style.transition = '';
+  } else {
+    modal.classList.remove('open');
+  }
 }
 
 function handleDesktopToolsBackdropClick(event) {
@@ -9337,7 +9562,7 @@ function handleSplitHalfInput(instanceId, val) {
       titleEl.textContent = trimmed || (fallbackCourse ? fallbackCourse.code : '');
     }
   }
-  updateDashboard();
+  calculateAverages();
 }
 
 function handleEmptySplitSecondInput(slotCourseId, val) {

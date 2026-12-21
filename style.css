@@ -1101,6 +1101,8 @@ select.dept-select:disabled {
   font-weight: 700;
   font-size: 0.88rem;
   color: var(--text-color);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .course-credits {
@@ -3062,6 +3064,38 @@ textarea.form-control {
   background: var(--badge-purple-bg);
   color: #4c1d95;
   border-bottom-color: #ddd6fe;
+}
+
+.prereq-tree-scroll-hint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.prereq-tree-canvas-shell {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.prereq-tree-scroll-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 38px;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(to left, var(--bg-subtle) 15%, transparent);
 }
 
 .prereq-tree-canvas-wrap {
@@ -5249,6 +5283,10 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.dt-cards-grid > .dt-tool-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .dt-tool-card {

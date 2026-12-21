@@ -61,7 +61,7 @@ self.addEventListener('fetch', (event) => {
         return networkRes;
       })
       .catch(() => {
-        return caches.match(req).then((cachedRes) => {
+        return caches.match(req, { ignoreSearch: true }).then((cachedRes) => {
           if (cachedRes) return cachedRes;
           if (req.mode === 'navigate') {
             return caches.match('/index.html').then((idx) => idx || caches.match('/'));

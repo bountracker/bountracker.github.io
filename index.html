@@ -108,7 +108,7 @@
     <div class="top-bar-brand-row">
       <h1>
         <span>🎓 Boğaziçi Tracker</span>
-        <span id="appSubtitle" style="font-weight: 400; font-size: 1.05rem; color: var(--text-muted);">| Ders & GPA Takip</span>
+        <span id="appSubtitle" style="font-weight: 400; font-size: 1.05rem; color: var(--text-muted);">| Ders & GNO Takip</span>
       </h1>
       <div class="mobile-header-actions">
         <button type="button" id="mobileThemeToggleBtn" class="topbar-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Temayı Değiştir" title="Temayı Değiştir">🌙</button>
@@ -232,7 +232,7 @@
             <button type="button" id="pinDashBtn" class="pin-dash-btn" onclick="toggleDashPin()" aria-label="Kartı Üste Sabitle" title="Kartı Üste Sabitle">📌</button>
             <div class="dash-row dash-row-top">
               <div class="dash-item">
-                <span class="dash-label">GPA</span>
+                <span id="labelGpa" class="dash-label">GNO</span>
                 <div class="dash-gpa-line">
                   <span id="gpa-display" class="dash-val">0.00</span>
                   <span id="gpaWarningBadge" class="gpa-warn-badge is-hidden" title="GNO 2.00 altında (Sınamalı / Probation uyarısı)">⚠️ &lt; 2.00</span>
@@ -252,18 +252,18 @@
               </div>
               <div class="dash-item" style="text-align: right;">
                 <span id="labelSelectedCredits" class="dash-label">Seçilen Kredi</span>
-                <span id="selected-credits" class="dash-subval">0 Cr</span>
+                <span id="selected-credits" class="dash-subval">0 Kredi</span>
               </div>
             </div>
 
             <div class="dash-row" style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 5px;">
               <div class="dash-item">
                 <span id="labelCompleted" class="dash-label">Tamamlanan</span>
-                <span id="completed-credits" class="dash-subval">0 Cr (0 Ders)</span>
+                <span id="completed-credits" class="dash-subval">0 Kredi (0 Ders)</span>
               </div>
               <div class="dash-item" style="text-align: right;">
                 <span id="labelTargetCredits" class="dash-label">Hedef Kredi</span>
-                <span id="total-credits" class="dash-subval">0 Cr</span>
+                <span id="total-credits" class="dash-subval">0 Kredi</span>
               </div>
             </div>
 
@@ -363,7 +363,7 @@
       </div>
       <div class="modal-body">
         <div id="dmDataNotice" class="dm-info-box">
-          ℹ️ Bilgi: Mevcut veri eksikliği nedeniyle bazı bölümlerin ÇAP programları sisteme henüz yüklenmemiştir. Aradığınız ÇAP programını listede göremiyorsanız "Hata / Öneri Bildir" üzerinden bize iletebilirsiniz.
+          Bazı bölümlerin ÇAP verileri henüz eklenmedi. Eksik programları Hata / Öneri kısmından bildirebilirsin.
         </div>
         <div class="form-group">
           <label id="dmSelectLabel" for="dmSelect">ÇAP Programı Seçin</label>
@@ -402,7 +402,7 @@
                 <div class="share-option-icon">🖼️</div>
                 <div class="share-option-content">
                   <strong id="sharePngBtn">Görsel Olarak İndir (PNG)</strong>
-                  <span id="sharePngDesc">Dönemleri ve ders planınızı yüksek çözünürlüklü özet görseli olarak indirin.</span>
+                  <span id="sharePngDesc">Planı PNG görseli olarak indir.</span>
                 </div>
               </button>
               <button type="button" class="share-option-card" onclick="copyShareLink()">
@@ -428,7 +428,7 @@
                 <div class="share-option-icon" style="background: var(--badge-success-bg);">📄</div>
                 <div class="share-option-content">
                   <strong id="shareTranscriptBtn">BÜ / e-Devlet Transkripti Aktar (PDF / Metin)</strong>
-                  <span id="shareTranscriptDesc">Transkript PDF dosyanızı yükleyin veya metni yapıştırarak derslerinizi otomatik aktarın.</span>
+                  <span id="shareTranscriptDesc">PDF yükle veya transkript metnini yapıştır.</span>
                 </div>
               </button>
               <button type="button" class="share-option-card" onclick="closeShareModal(); document.getElementById('jsonFileInput').click()">
@@ -442,7 +442,7 @@
                 <div class="share-option-icon" style="background: var(--badge-blue-bg, rgba(37, 99, 235, 0.12));">☁️</div>
                 <div class="share-option-content">
                   <strong id="shareCloudSyncTitle">Verileri Eşitle / Kaydet (Bulut)</strong>
-                  <span id="shareCloudSyncDesc">Üyelik gerekmeden giriş anahtarı ile planını bulutta sakla veya başka cihazdan yükle.</span>
+                  <span id="shareCloudSyncDesc">Erişim anahtarıyla planını başka cihazlara taşı.</span>
                 </div>
               </button>
             </div>
@@ -491,42 +491,42 @@
   <div id="desktopToolsModal" class="modal-backdrop desktop-tools-backdrop" onclick="handleDesktopToolsBackdropClick(event)">
     <div class="modal-dialog desktop-tools-dialog" role="dialog" aria-modal="true" aria-labelledby="desktopToolsModalTitle">
       <div class="modal-header">
-        <h3 id="desktopToolsModalTitle">🎛️ Araçlar &amp; İşlemler Kataloğu</h3>
+        <h3 id="desktopToolsModalTitle">🎛️ Araçlar</h3>
         <button type="button" class="modal-close-btn" onclick="closeDesktopToolsModal()" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body dt-modal-body">
         <div class="dt-cat-section">
           <div id="dtSecAnalysis" class="dt-cat-title">📊 Akademik Analiz &amp; Planlama</div>
           <div class="dt-cards-grid">
-            <button type="button" id="dtPlansBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openPlansModal()">
+            <button type="button" id="dtPlansBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openPlansModal()">
               <span class="dt-card-icon">🗂️</span>
               <span class="dt-card-text">
                 <strong id="dtPlansLabel">Alternatif Planlarım</strong>
                 <span id="dtPlansDesc">Aktif: Ana Plan</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openWhatIfModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openWhatIfModal()">
               <span class="dt-card-icon">🎯</span>
               <span class="dt-card-text">
                 <strong id="dtWhatIfLabel">Hedef GNO &amp; Repeat Simülatörü</strong>
                 <span id="dtWhatIfDesc">Kalan derslerle hedef ortalamayı hesapla veya ders tekrarı simüle et</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openDiscoveryModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openDiscoveryModal()">
               <span class="dt-card-icon">🧭</span>
               <span class="dt-card-text">
                 <strong id="dtDiscoveryLabel">Bana En Yakın ÇAP / Yandal</strong>
                 <span id="dtDiscoveryDesc">Mevcut derslerinle en çok örtüşen programları keşfet</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openPrereqTreeModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openPrereqTreeModal()">
               <span class="dt-card-icon">🕸️</span>
               <span class="dt-card-text">
                 <strong id="dtPrereqLabel">Önkoşul Ağacı</strong>
                 <span id="dtPrereqDesc">Derslerin önkoşul ve kilit zincirlerini görselleştir</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openAutoFillModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openAutoFillModal()">
               <span class="dt-card-icon">⚡</span>
               <span class="dt-card-text">
                 <strong id="dtAutoFillLabel">Otomatik Doldur</strong>
@@ -539,28 +539,28 @@
         <div class="dt-cat-section">
           <div id="dtSecData" class="dt-cat-title">📥 Veri &amp; Paylaşım</div>
           <div class="dt-cards-grid">
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openTranscriptModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openTranscriptModal()">
               <span class="dt-card-icon">📥</span>
               <span class="dt-card-text">
                 <strong id="dtTranscriptLabel">Transkript Yükle</strong>
                 <span id="dtTranscriptDesc">ÖBİKAS / transkript dosyanı içeri aktar</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); openPngExportModal()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openPngExportModal()">
               <span class="dt-card-icon">🖼️</span>
               <span class="dt-card-text">
                 <strong id="dtPngLabel">Görsel Olarak İndir</strong>
                 <span id="dtPngDesc">Planını tema ve yön seçerek PNG kaydet</span>
               </span>
             </button>
-            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(); copyShareLink()">
+            <button type="button" class="dt-tool-card" onclick="closeDesktopToolsModal(true); copyShareLink()">
               <span class="dt-card-icon">🔗</span>
               <span class="dt-card-text">
                 <strong id="dtLinkLabel">Plan Linkini Paylaş</strong>
                 <span id="dtLinkDesc">4 yıllık planını tek linkle kopyala</span>
               </span>
             </button>
-            <button type="button" id="shareBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openShareModal()">
+            <button type="button" id="shareBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openShareModal()">
               <span class="dt-card-icon">💾</span>
               <span class="dt-card-text">
                 <strong id="dtShareLabel">JSON Yedekle / Yükle</strong>
@@ -573,35 +573,35 @@
         <div class="dt-cat-section">
           <div id="dtSecManage" class="dt-cat-title">⚙️ Yönetim &amp; Destek</div>
           <div class="dt-cards-grid">
-            <button type="button" id="guideBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openWelcomeModal()">
+            <button type="button" id="guideBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openWelcomeModal()">
               <span class="dt-card-icon">❓</span>
               <span class="dt-card-text">
                 <strong id="dtGuideLabel">Rehber</strong>
                 <span id="dtGuideDesc">Uygulama rehberi ve hızlı başlangıç ipuçları</span>
               </span>
             </button>
-            <button type="button" id="feedbackBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openFeedbackModal()">
+            <button type="button" id="feedbackBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); openFeedbackModal()">
               <span class="dt-card-icon">💬</span>
               <span class="dt-card-text">
                 <strong id="dtFeedbackLabel">Hata / Öneri</strong>
                 <span id="dtFeedbackDesc">Hata bildir veya yeni özellik önerisi paylaş</span>
               </span>
             </button>
-            <a href="https://kreosus.com/bountracker" target="_blank" rel="noopener noreferrer" id="supportBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); handleSupportClick(event)">
+            <a href="https://kreosus.com/bountracker" target="_blank" rel="noopener noreferrer" id="supportBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); handleSupportClick(event)">
               <span class="dt-card-icon">☕</span>
               <span class="dt-card-text">
                 <strong id="dtSupportLabel">Destek Ol</strong>
                 <span id="dtSupportDesc">Boğaziçi Tracker'ın gelişimine katkıda bulun</span>
               </span>
             </a>
-            <button type="button" id="dtInstallAppBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); triggerPwaInstall()">
+            <button type="button" id="dtInstallAppBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(true); triggerPwaInstall()">
               <span class="dt-card-icon">📲</span>
               <span class="dt-card-text">
                 <strong id="dtInstallAppLabel">Uygulamayı Yükle</strong>
                 <span id="dtInstallAppDesc">Masaüstüne veya ana ekrana uygulama olarak ekle</span>
               </span>
             </button>
-            <button type="button" id="resetBtn" class="dt-tool-card dt-tool-danger" onclick="closeDesktopToolsModal(); resetCurrentDept()">
+            <button type="button" id="resetBtn" class="dt-tool-card dt-tool-danger" onclick="closeDesktopToolsModal(true); resetCurrentDept()">
               <span class="dt-card-icon">🗑️</span>
               <span class="dt-card-text">
                 <strong id="dtResetLabel">Planı Sıfırla</strong>
@@ -631,9 +631,9 @@
           <div class="whatif-target-controls">
             <label id="whatIfTargetInputLabel" for="whatIfTargetInput">Hedeflediğin GNO:</label>
             <div class="whatif-quick-row">
-              <button type="button" class="whatif-preset-btn" onclick="setWhatIfTarget(2.00)">2.00 Mezuniyet</button>
-              <button type="button" class="whatif-preset-btn" onclick="setWhatIfTarget(3.00)">3.00 Onur / ÇAP</button>
-              <button type="button" class="whatif-preset-btn" onclick="setWhatIfTarget(3.50)">3.50 Yüksek Onur</button>
+              <button type="button" id="whatIfPresetGradBtn" class="whatif-preset-btn" onclick="setWhatIfTarget(2.00)">2.00 Mezuniyet</button>
+              <button type="button" id="whatIfPresetHonorBtn" class="whatif-preset-btn" onclick="setWhatIfTarget(3.00)">3.00 Onur / ÇAP</button>
+              <button type="button" id="whatIfPresetHighHonorBtn" class="whatif-preset-btn" onclick="setWhatIfTarget(3.50)">3.50 Yüksek Onur</button>
               <input type="number" id="whatIfTargetInput" class="whatif-target-input" min="0" max="4" step="0.01" value="3.00" oninput="renderWhatIfTargetResult()">
             </div>
           </div>
@@ -698,7 +698,7 @@
   <div id="transcriptModal" class="modal-backdrop" onclick="handleTranscriptBackdropClick(event)">
     <div class="modal-dialog transcript-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="transcriptModalTitle">
       <div class="modal-header">
-        <h3 id="transcriptModalTitle">📥 BÜ Transkript Otomatik İçe Aktarıcı</h3>
+        <h3 id="transcriptModalTitle">📥 Transkript Aktar</h3>
         <button type="button" class="modal-close-btn" onclick="closeTranscriptModal()" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body transcript-modal-body">
@@ -748,7 +748,7 @@
     <div class="modal-dialog prereq-tree-dialog" role="dialog" aria-modal="true" aria-labelledby="prereqTreeModalTitle">
       <div class="modal-header">
         <div class="prereq-tree-header-left">
-          <h3 id="prereqTreeModalTitle">🕸️ İnteraktif Önkoşul Ağacı</h3>
+          <h3 id="prereqTreeModalTitle">🕸️ Önkoşul Ağacı</h3>
           <div class="prereq-tree-legend" id="prereqTreeLegend">
             <span class="pt-leg-item"><i class="pt-dot passed"></i> <span id="ptLegPassed">Geçildi</span></span>
             <span class="pt-leg-item"><i class="pt-dot planned"></i> <span id="ptLegPlanned">Planlandı</span></span>
@@ -761,13 +761,17 @@
         <button type="button" class="modal-close-btn" onclick="closePrereqTreeModal()" aria-label="Kapat">✕</button>
       </div>
       <div id="prereqTreeInfoBar" class="prereq-tree-info-bar">
-        💡 Bir ders kutusunun üzerine gelin veya tıklayın; önkoşullarını ve kilitlediği tüm zincirleme dersleri görün.
+        <span id="prereqTreeInfoText">💡 Bir ders kutusunun üzerine gelin veya tıklayın; önkoşullarını ve kilitlediği tüm zincirleme dersleri görün.</span>
+        <span id="prereqTreeScrollHint" class="prereq-tree-scroll-hint is-hidden">← → Kaydır</span>
       </div>
-      <div class="prereq-tree-canvas-wrap" id="prereqTreeCanvasWrap">
-        <div class="prereq-tree-stage" id="prereqTreeStage">
-          <svg id="prereqTreeSvg" class="prereq-tree-svg"></svg>
-          <div id="prereqTreeColumns" class="prereq-tree-columns"></div>
+      <div class="prereq-tree-canvas-shell">
+        <div class="prereq-tree-canvas-wrap" id="prereqTreeCanvasWrap">
+          <div class="prereq-tree-stage" id="prereqTreeStage">
+            <svg id="prereqTreeSvg" class="prereq-tree-svg"></svg>
+            <div id="prereqTreeColumns" class="prereq-tree-columns"></div>
+          </div>
         </div>
+        <div id="prereqTreeScrollFade" class="prereq-tree-scroll-fade is-hidden" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -780,7 +784,7 @@
       </div>
       <div class="modal-body">
         <p id="autoFillDesc" class="autofill-desc">
-          Mevcut geçtiğiniz ve dönemlere yerleştirdiğiniz dersler korunur; yalnızca sol havuzda kalan dersler önkoşul sırasına ve açılış dönemine göre gelecek dönemlere dağıtılır.
+          Yerleştirdiğin dersler korunur; havuzdaki kalan dersler önkoşul sırasına göre boş dönemlere dağıtılır.
         </p>
         <label class="form-checkbox-label autofill-summer-label">
           <input type="checkbox" id="autoFillSummerCheck" checked onchange="toggleAutoFillSummerOptions()">
@@ -834,7 +838,7 @@
     <div class="catalog-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileCatalogTitle">
       <div class="bottom-sheet-handle"></div>
       <div class="catalog-header">
-        <h3 id="mobileCatalogTitle">⊞ Uygulama Kataloğu</h3>
+        <h3 id="mobileCatalogTitle">⊞ Menü</h3>
         <div class="catalog-header-actions">
           <a href="https://kreosus.com/bountracker" target="_blank" rel="noopener noreferrer" id="mobileSupportBtn" class="mobile-support-btn" title="Projeye Destek Ol">Destekle ☕</a>
           <button type="button" class="modal-close-btn" onclick="closeMobileCatalog()" aria-label="Kapat">✕</button>
@@ -1096,8 +1100,8 @@
       </div>
       <div class="modal-body cloud-sync-body">
         <div class="cloud-sync-info-box">
-          <p id="cloudSyncInfo1">E-posta veya üyelik gerekmez. Tarayıcınızın 'güçlü parola öner' özelliğini kullanarak bir erişim anahtarı oluşturun; şifre yöneticiniz bu anahtarı kaydettiğinde diğer cihazlarınızdan da planınıza kolayca erişebilirsiniz.</p>
-          <p id="cloudSyncInfo2" class="cloud-sync-warn-note">Anahtarınız tek yönlü olarak şifrelenerek eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.</p>
+          <p id="cloudSyncInfo1">Üyelik gerekmez. Tarayıcının önerdiği veya kendi belirlediğin bir anahtarla planını kaydedip diğer cihazlardan açabilirsin.</p>
+          <p id="cloudSyncInfo2" class="cloud-sync-warn-note">Anahtarını unutursan verilerine tekrar erişemezsin.</p>
         </div>
         <form id="cloudSyncForm" class="cloud-sync-form" onsubmit="return false;">
           <input type="text" name="username" value="Boğaziçi Tracker Planı" autocomplete="username" style="display:none;">
