@@ -6510,6 +6510,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 400);
 });
 
+document.addEventListener('focusin', (e) => {
+  const target = e.target;
+  if (!target || !target.matches('input, textarea, select')) return;
+  if (!target.closest('.modal-backdrop.open')) return;
+  if (window.innerWidth <= 1024 || 'ontouchstart' in window) {
+    setTimeout(() => {
+      if (document.activeElement === target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 300);
+  }
+});
+
 function setCloudSyncStatus(message, type = 'info') {
   const statusEl = document.getElementById('cloudSyncStatus');
   if (!statusEl) return;

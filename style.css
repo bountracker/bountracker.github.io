@@ -6580,4 +6580,42 @@ body {
   display: none;
 }
 
+/* Mobile & Tablet Modal Virtual Keyboard Visibility & Scroll Fix */
+.modal-backdrop {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: 20px 16px;
+    scroll-padding-bottom: 24px;
+  }
+
+  .modal-dialog {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-bottom: 24px;
+  }
+
+  .modal-dialog .modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-bottom: 24px;
+  }
+
+  .modal-dialog input,
+  .modal-dialog textarea,
+  .modal-dialog select,
+  .modal-dialog .form-control {
+    font-size: 16px;
+  }
+}
+
+
 
