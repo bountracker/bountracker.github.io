@@ -143,6 +143,10 @@
         </button>
       </div>
       <div id="toolsDropdown" class="top-bar-btn-group">
+        <button type="button" id="headerCloudSyncBtn" class="topbar-btn header-cloud-sync-btn" onclick="openCloudSyncModal()" title="Verileri Eşitle">
+          <span class="header-sync-dot" aria-hidden="true">☁️</span>
+          <span id="headerCloudSyncLabel">Verileri Eşitle</span>
+        </button>
         <button type="button" id="desktopToolsBtn" class="topbar-btn desktop-tools-btn" onclick="openDesktopToolsModal()" title="Araçlar &amp; İşlemler Kataloğu">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"/>
@@ -563,13 +567,6 @@
                 <span id="dtShareDesc">Tüm planını JSON dosyası olarak dışa aktar veya geri yükle</span>
               </span>
             </button>
-            <button type="button" id="dtCloudSyncBtn" class="dt-tool-card" onclick="closeDesktopToolsModal(); openCloudSyncModal()">
-              <span class="dt-card-icon">☁️</span>
-              <span class="dt-card-text">
-                <strong id="dtCloudSyncLabel">Verileri Eşitle / Kaydet</strong>
-                <span id="dtCloudSyncDesc">Giriş anahtarı ile planını buluta kaydet veya başka cihazdan getir</span>
-              </span>
-            </button>
           </div>
         </div>
 
@@ -968,57 +965,19 @@
     <div class="modal-dialog welcome-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
       <div class="modal-header welcome-modal-header">
         <div class="welcome-header-text">
-          <h3 id="welcomeTitle">👋 Boğaziçi Tracker'a Hoş Geldin!</h3>
-          <p id="welcomeSubtitle" class="welcome-subtitle">4 yıllık ders planını, GPA hedeflerini, Yandal ve ÇAP süreçlerini tek yerden yönet.</p>
+          <h3 id="welcomeTitle">Boğaziçi Tracker'a Hoş Geldiniz</h3>
+          <p id="welcomeSubtitle" class="welcome-subtitle">Dönemlik ders planınızı, önkoşulları ve yandal ilerlemenizi kolayca takip edin.</p>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeWelcomeModal(true)" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body welcome-modal-body">
-        <div class="welcome-features-grid">
-          <div class="welcome-feature-card">
-            <div class="welcome-feature-icon">📅</div>
-            <div class="welcome-feature-content">
-              <h4 id="welcomeFeat1Title">Sürükle-Bırak &amp; GPA Takibi</h4>
-              <p id="welcomeFeat1Desc">Dersleri dönemlere yerleştir, tahmini harf notlarıyla anlık dönem ve genel ortalamanı (GPA) hesapla.</p>
-            </div>
-          </div>
-          <div class="welcome-feature-card">
-            <div class="welcome-feature-icon">🎓</div>
-            <div class="welcome-feature-content">
-              <h4 id="welcomeFeat2Title">Yandal &amp; ÇAP Desteği</h4>
-              <p id="welcomeFeat2Desc">Ana dalının yanına Yandal veya Çift Anadal ekle; ortak sayılan dersleri ve kalan kredileri otomatik gör.</p>
-            </div>
-          </div>
-          <div class="welcome-feature-card">
-            <div class="welcome-feature-icon">📄</div>
-            <div class="welcome-feature-content">
-              <h4 id="welcomeFeat3Title">PDF Transkript &amp; Otomatik Doldur</h4>
-              <p id="welcomeFeat3Desc">BÜ / e-Devlet transkriptini saniyeler içinde aktar veya kalan derslerini önkoşullara göre otomatik planla.</p>
-            </div>
-          </div>
-          <div class="welcome-feature-card">
-            <div class="welcome-feature-icon">🕸️</div>
-            <div class="welcome-feature-content">
-              <h4 id="welcomeFeat4Title">Önkoşul Ağacı &amp; Güvenli Paylaşım</h4>
-              <p id="welcomeFeat4Desc">Hangi dersin neleri kilitlediğini görselleştir; planını link, PNG veya JSON yedeği olarak paylaş.</p>
-            </div>
-          </div>
-        </div>
-        <div class="welcome-warning-box">
-          <span class="welcome-warning-icon">⚠️</span>
-          <p id="welcomeWarningText"><strong>Önemli Not:</strong> Müfredat ve önkoşul verileri bölüm sayfalarından derlenmiştir; dönemlik güncellemeler nedeniyle nadir de olsa farklılıklar bulunabilir. Eksik veya hatalı bir ders/önkoşul fark ederseniz <strong>Hata / Öneri Bildir</strong> butonundan bize iletebilirsiniz.</p>
-        </div>
-        <div class="welcome-sync-box">
-          <span class="welcome-sync-icon">☁️</span>
-          <p id="welcomeSyncText"><strong>Veri Kaydı &amp; Eşitleme:</strong> Verileriniz varsayılan olarak yalnızca bu tarayıcıda tutulur. Cihaz değiştirirken veya tarayıcı verileri silindiğinde planını kaybetmemek için <strong>"Verileri Eşitle / Kaydet"</strong> bölümünden kendine özel bir anahtar oluşturabilirsin.</p>
-        </div>
+        <ul class="welcome-bullets-list">
+          <li id="welcomeBullet1">Planınız varsayılan olarak yalnızca bu tarayıcıda saklanır.</li>
+          <li id="welcomeBullet2">Cihaz değiştirmek veya veri kaybını önlemek için üst bardaki "Verileri Eşitle" seçeneğini kullanabilirsiniz.</li>
+        </ul>
       </div>
-      <div class="modal-footer welcome-footer">
-        <button type="button" id="welcomeFeedbackBtn" class="btn-cancel-issue" onclick="openFeedbackFromWelcome()">🐞 Hata / Öneri Bildir</button>
-        <button type="button" id="welcomeStartBtn" class="btn-submit-issue welcome-start-btn" onclick="continueFromWelcomeModal()">Devam Et →</button>
-      </div>
-      <div id="welcomeLegalNote" class="welcome-legal-note">
-        Boğaziçi Tracker öğrenciler tarafından geliştirilmiş bağımsız bir araçtır; Boğaziçi Üniversitesi ile resmi bir bağı bulunmamaktadır. Müfredat, kredi ve önkoşul verileri bilgilendirme amaçlıdır; kesin bilgi için resmi kayıt sistemini (ÖBİKAS / Registration) kontrol ediniz.
+      <div class="modal-footer welcome-footer welcome-footer-compact">
+        <button type="button" id="welcomeStartBtn" class="btn-submit-issue welcome-start-btn" onclick="continueFromWelcomeModal()">Başla</button>
       </div>
     </div>
   </div>
@@ -1105,35 +1064,36 @@
   <div id="cloudSyncModal" class="modal-backdrop" onclick="handleCloudSyncBackdropClick(event)">
     <div class="modal-dialog cloud-sync-dialog" role="dialog" aria-modal="true" aria-labelledby="cloudSyncModalTitle">
       <div class="modal-header">
-        <h3 id="cloudSyncModalTitle">☁️ Verileri Eşitle / Kaydet</h3>
+        <h3 id="cloudSyncModalTitle">Bulut Eşitleme</h3>
         <button type="button" class="modal-close-btn" onclick="closeCloudSyncModal()" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body cloud-sync-body">
         <div class="cloud-sync-info-box">
-          <p id="cloudSyncInfo1">E-posta veya üyelik gerekmez. Tarayıcınızın <strong>"güçlü parola öner"</strong> özelliğini kullanarak bir giriş anahtarı oluşturmanız tavsiye edilir; dilerseniz kendi belirleyeceğiniz bir parolayı da kullanabilirsiniz.</p>
-          <p id="cloudSyncInfo2">Girdiğiniz anahtar tek yönlü olarak şifrelenerek (hash'lenerek) eşleştirilir ve verileriniz bulutta güvenle saklanır. <strong>Anahtarınızı unutursanız planınıza erişilemez.</strong></p>
+          <p id="cloudSyncInfo1">E-posta veya üyelik gerekmez. Tarayıcınızın 'güçlü parola öner' özelliğini kullanarak bir erişim anahtarı oluşturun; şifre yöneticiniz bu anahtarı kaydettiğinde diğer cihazlarınızdan da planınıza kolayca erişebilirsiniz.</p>
+          <p id="cloudSyncInfo2" class="cloud-sync-warn-note">Anahtarınız tek yönlü şifrelenerek (SHA-256) eşleştirilir. Anahtarınızı unutmanız halinde verilerinize erişilemez.</p>
         </div>
         <form id="cloudSyncForm" class="cloud-sync-form" onsubmit="return false;">
           <input type="text" name="username" value="Boğaziçi Tracker Planı" autocomplete="username" style="display:none;">
           <div class="form-group">
-            <label id="cloudSyncKeyLabel" for="cloudSyncKeyInput">Giriş Anahtarı</label>
+            <label id="cloudSyncKeyLabel" for="cloudSyncKeyInput">Erişim Anahtarı</label>
             <div class="cloud-sync-input-wrap">
-              <input type="password" id="cloudSyncKeyInput" name="password" class="form-control" autocomplete="new-password" placeholder="Giriş anahtarınızı girin veya oluşturun...">
+              <input type="password" id="cloudSyncKeyInput" name="password" class="form-control" autocomplete="new-password" placeholder="Erişim anahtarı oluşturun veya girin">
               <button type="button" id="cloudSyncToggleVisBtn" class="cloud-sync-vis-btn" onclick="toggleCloudSyncKeyVisibility()" aria-label="Anahtarı Göster / Gizle" title="Göster / Gizle">👁️</button>
             </div>
           </div>
           <div id="cloudSyncStatus" class="cloud-sync-status is-hidden" role="status" aria-live="polite"></div>
           <div class="cloud-sync-actions">
             <button type="button" id="cloudSyncSaveBtn" class="btn-submit-issue cloud-sync-save-btn" onclick="saveToCloudSync()">
-              <span>☁️ Buluta Kaydet / Güncelle</span>
+              <span>Buluta Kaydet</span>
             </button>
             <button type="button" id="cloudSyncLoadBtn" class="btn-cancel-issue cloud-sync-load-btn" onclick="loadFromCloudSync()">
-              <span>⬇️ Buluttan Getir / Yükle</span>
+              <span>Buluttan Getir</span>
             </button>
           </div>
         </form>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer cloud-sync-footer">
+        <button type="button" id="cloudSyncDisconnectBtn" class="btn-cancel-issue cloud-sync-disconnect-btn is-hidden" onclick="disconnectCloudSync()">Bağlantıyı Kes</button>
         <button type="button" id="cloudSyncCloseBtn" class="btn-cancel-issue" onclick="closeCloudSyncModal()">Kapat</button>
       </div>
     </div>
@@ -1163,6 +1123,6 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 </html>

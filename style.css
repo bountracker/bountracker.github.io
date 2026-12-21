@@ -6473,3 +6473,111 @@ body {
   }
 }
 
+/* Header Cloud Sync Button & Synced Badge (>= 768px) */
+.header-cloud-sync-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .header-cloud-sync-btn {
+    display: inline-flex;
+  }
+}
+
+.header-cloud-sync-btn.is-synced {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #065f46;
+}
+
+.header-cloud-sync-btn.is-synced:hover {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+[data-theme="dark"] .header-cloud-sync-btn.is-synced {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+/* Compact Single-Screen Onboarding Modal */
+#welcomeModal .welcome-modal-dialog {
+  max-width: 460px;
+}
+
+#welcomeModal .welcome-modal-header {
+  padding: 18px 20px 12px;
+}
+
+#welcomeModal .welcome-modal-body {
+  padding: 14px 20px;
+}
+
+.welcome-bullets-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.welcome-footer-compact {
+  justify-content: flex-end;
+  padding: 12px 20px 16px;
+}
+
+/* Toast Action Button */
+.toast-action-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 6px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.toast-action-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Cloud Sync Modal Updates */
+.cloud-sync-warn-note {
+  color: var(--badge-warn-text) !important;
+  font-weight: 600;
+}
+
+.cloud-sync-footer {
+  justify-content: space-between;
+}
+
+.cloud-sync-disconnect-btn {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.cloud-sync-disconnect-btn:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+[data-theme="dark"] .cloud-sync-disconnect-btn {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.cloud-sync-disconnect-btn.is-hidden {
+  display: none;
+}
+
+
