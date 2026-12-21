@@ -3685,12 +3685,18 @@ function createSemesterCourseCard(inst, course) {
     return `<option value="${g}" ${currentGrade === g ? 'selected' : ''}>${g} ${valText}</option>`;
   }).join('');
 
-  const isCustomElective = Boolean(course.isElective && inst.customText);
-  const effectiveCode = isCustomElective ? inst.customText : course.code;
+  const trimmedCustom = String(inst.customText || '').trim();
+  const isCustomElective = Boolean(course.isElective && trimmedCustom);
+  const effectiveCode = isCustomElective ? trimmedCustom : course.code;
   const courseUrl = getBounCourseUrl(effectiveCode, resolveCourseTerm(isCustomElective ? null : course, effectiveCode));
 
-  const safeCode = escapeHTML(course.code);
-  const safeName = escapeHTML(course.name);
+  const normCustomCode = trimmedCustom ? trimmedCustom.toUpperCase().replace(/\s+/g, '') : '';
+  const catalogMatch = (isCustomElective && !inst.catalogCourse && normCustomCode && typeof ELECTIVE_CATALOG_BY_CODE !== 'undefined')
+    ? ELECTIVE_CATALOG_BY_CODE[normCustomCode]
+    : null;
+
+  const safeCode = escapeHTML(effectiveCode);
+  const safeName = escapeHTML(catalogMatch ? catalogMatch.name : course.name);
   const effectivePrereq = resolveDynamicPrereqForInstance(inst, course);
   const safePrereq = effectivePrereq ? escapeHTML(translatePrereq(effectivePrereq)) : '';
   const stateForPrereq = getDeptState(currentDept);
